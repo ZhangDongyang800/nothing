@@ -201,7 +201,7 @@ export default function Hall() {
               <span className="m-hint" id="mHint">
                 WASD 走位 · 空格 冲刺 · P 暂停
               </span>
-              <button className="tx-btn m-btn" type="button" id="mReplay">
+              <button className="tx-btn m-btn" type="button" id="mReplay" aria-label="重开一局" title="重开一局">
                 <i>↻</i>
                 <span>重开一局</span>
               </button>

@@ -158,3 +158,7 @@ node scripts/clean-qa-shots.mjs --all    # 这一版验收结束，全清
 被删的代码在 git 历史里可查（`git log -- site/src/themes/hall/games`）；真要复活某一台，按 `rogue/` 的形状接回来：自建 DOM、自己算、自己存档，机台外壳只负责开合。
 
 同一天的第二刀：**字体统一 Noto**（主站不再以 Segoe UI 起头），`/ink/` 剩下的三套手写体（Long Cang / Ma Shan Zheng / Zhi Mang Xing，共 6.7 MB）一并删掉——它们没有任何引用方。dist 从 **7.18 MB 降到 0.41 MB**，发布包 129 KB。换字体后主站像素差 3–7%（字形不同，不是布局位移），`/idle/paper/` 只有 0.28%(它本来就是 Noto)，这正是「同一套字族」的证据。
+
+第三刀是**把设计系统真正接上页面**：页签、音效开关、事实标签、开局按钮、下载票根改走 `src/ui/` 的原语（新增 `.tx-ticket`），墨潮弹层的重开 / 关闭也换成 `.tx-btn` / `.tx-icon-btn`。踩到的坑：`main.tsx` 里 `import App` 必须排在样式之后（顺序固定为 `tokens → base → ui/components → 页面`），否则页面 CSS 压过原语，页签与票根会整段失效。
+
+第四刀收墨潮的游戏壳：`≤600` 的顶栏内距从 4px 收到 8px，`≤420` 把「重开一局」收成 44×44 的 ↻ 图标按钮（带 `aria-label`）——360 / 320 宽下 ✕ 才完整留在视口里（原来 360 宽被裁掉一半）。同时清掉 S2 遗留的死选择器：`@media(max-width:600px)` 里还写着 `.bar-nav .tab`，而类名早已改成 `.tx-tab`，所以窄屏页签一直按桌面尺寸排版。`rogue.css` 里所有 9–11px 的注记换成 `--rg-fs-micro`(11，仅编号) 与 `--rg-fs-xs`(12)，脚注从 9px 提到 12px，选人卡下方也不再贴着「开始游戏」。

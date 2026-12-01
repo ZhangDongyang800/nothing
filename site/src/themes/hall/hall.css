@@ -854,21 +854,21 @@ body.is-playing {
     gap: var(--tx-s-1);
   }
 
-  .bar-nav .tab {
+  .bar-nav .tx-tab {
     padding: 0 var(--tx-s-3);
-    font-size: var(--tx-fs-micro);
+    font-size: var(--tx-fs-caption);
     letter-spacing: 0.06em;
     box-shadow: var(--tx-sh-1);
   }
 
-  .bar-nav .tab b {
+  .bar-nav .tx-tab__badge {
     min-width: 16px;
     height: 16px;
   }
 
   .sfx {
     padding: 0 var(--tx-s-3);
-    font-size: var(--tx-fs-micro);
+    font-size: var(--tx-fs-caption);
   }
 
   .zone-title {
@@ -877,8 +877,8 @@ body.is-playing {
 
   .machine-top {
     gap: var(--tx-s-2);
-    padding-left: var(--tx-s-2);
-    padding-right: var(--tx-s-2);
+    padding-left: var(--tx-s-3);
+    padding-right: var(--tx-s-3);
   }
 
   .m-tag {
@@ -912,6 +912,19 @@ body.is-playing {
 
   .app-name {
     font-size: clamp(26px, 9vw, 34px);
+  }
+
+  /* 360–420 这一档顶栏放不下「重开一局」四个字：
+     收起文字只留 ↻，把宽度还给关掉按钮 —— 它必须完整留在视口里。
+     按钮另有 aria-label，读屏不受影响。 */
+  .m-btn span {
+    display: none;
+  }
+
+  .m-btn {
+    width: var(--tx-tap);
+    justify-content: center;
+    padding: 0;
   }
 }
 
