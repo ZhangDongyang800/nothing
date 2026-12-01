@@ -386,9 +386,9 @@
 
     /* 顶栏写一行字，比另外挂一排数字省地方 */
     ctx.fillStyle = 'rgba(255,248,232,.92)';
-    ctx.font = '700 13px "Microsoft YaHei",sans-serif';
+    ctx.font = '700 13px "Noto Sans SC","Microsoft YaHei",sans-serif';
     ctx.fillText('藏 笔 阁', SHELF.x + 14, SHELF.y + 18);
-    ctx.font = '600 11px "Microsoft YaHei",sans-serif';
+    ctx.font = '600 11px "Noto Sans SC","Microsoft YaHei",sans-serif';
     ctx.fillStyle = 'rgba(255,248,232,.62)';
     ctx.fillText(S.pens.length + ' 只 · 每秒 ' + fmt(inkRate()) + ' 字', SHELF.x + 96, SHELF.y + 18);
 
@@ -429,7 +429,7 @@
     var extra = S.pens.length - MAX_SHOW;
     if (extra > 0) {
       ctx.fillStyle = '#252525';
-      ctx.font = '700 12px "Microsoft YaHei",sans-serif';
+      ctx.font = '700 12px "Noto Sans SC","Microsoft YaHei",sans-serif';
       ctx.fillText('+' + extra, SHELF.x + SHELF.w - 34, SHELF.y + SHELF.h - 12);
     }
     ctx.restore();
@@ -666,7 +666,7 @@
       for (var fi = 0; fi < viewG.length; fi++) {
         var fp = slotPos(fi);
         ctx.fillStyle = '#141414';
-        ctx.font = '700 34px "SimHei","Microsoft YaHei",sans-serif';
+        ctx.font = '700 34px "Noto Sans SC","Microsoft YaHei",sans-serif';
         ctx.fillText(viewG[fi], fp.x, fp.y);
       }
     } else {
@@ -680,7 +680,7 @@
         ctx.scale(sc, sc);
         ctx.globalAlpha = 0.9 * a + 0.1;
         ctx.fillStyle = '#141414';
-        ctx.font = '700 34px "SimHei","Microsoft YaHei",sans-serif';
+        ctx.font = '700 34px "Noto Sans SC","Microsoft YaHei",sans-serif';
         ctx.fillText(charList[i] || '字', 0, 0);
         ctx.restore();
       }
@@ -691,7 +691,7 @@
     if (!fastView && chars === 0 && inkRate() <= 0) {
       ctx.globalAlpha = 0.18 + Math.sin(t * 2) * 0.05;
       ctx.fillStyle = '#252525';
-      ctx.font = '700 18px "Microsoft YaHei",sans-serif';
+      ctx.font = '700 18px "Noto Sans SC","Microsoft YaHei",sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText('等墨落下来', PAPER.x + PAPER.w / 2, PAPER.y + PAPER.h / 2);
       ctx.textAlign = 'left';
@@ -707,7 +707,7 @@
       ctx.lineWidth = 2.5;
       ctx.strokeRect(px + PAPER.w - 70, PAPER.y + 12, 50, 50);
       ctx.fillStyle = '#c0392b';
-      ctx.font = '700 30px "Microsoft YaHei",sans-serif';
+      ctx.font = '700 30px "Noto Sans SC","Microsoft YaHei",sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText('满', px + PAPER.w - 45, PAPER.y + 50);
       ctx.textAlign = 'left';
@@ -787,9 +787,9 @@
 
       ctx.textAlign = 'center';
       ctx.fillStyle = inf.on ? '#252525' : 'rgba(37,37,37,.42)';
-      ctx.font = '700 15px "Microsoft YaHei",sans-serif';
+      ctx.font = '700 15px "Noto Sans SC","Microsoft YaHei",sans-serif';
       ctx.fillText(inf.label, p.cx, y + 16);
-      ctx.font = '600 10px "Microsoft YaHei",sans-serif';
+      ctx.font = '600 10px "Noto Sans SC","Microsoft YaHei",sans-serif';
       ctx.fillStyle = inf.on ? 'rgba(37,37,37,.55)' : 'rgba(37,37,37,.3)';
       ctx.fillText(inf.sub, p.cx, y + 30);
       ctx.textAlign = 'left';
@@ -817,7 +817,7 @@
     if (S.sheets > 0) {
       ctx.textAlign = 'center';
       ctx.fillStyle = '#252525';
-      ctx.font = '700 15px "Microsoft YaHei",sans-serif';
+      ctx.font = '700 15px "Noto Sans SC","Microsoft YaHei",sans-serif';
       ctx.fillText('×' + fmt(S.sheets), bx + 29, by - n * 4.2 - 10);
       ctx.textAlign = 'left';
     }
@@ -838,10 +838,10 @@
 
     ctx.textAlign = 'center';
     ctx.fillStyle = 'rgba(37,37,37,.6)';
-    ctx.font = '600 11px "Microsoft YaHei",sans-serif';
+    ctx.font = '600 11px "Noto Sans SC","Microsoft YaHei",sans-serif';
     ctx.fillText(title, x + w2 / 2, y + 20);
     ctx.fillStyle = '#252525';
-    ctx.font = '700 24px "Microsoft YaHei",sans-serif';
+    ctx.font = '700 24px "Noto Sans SC","Microsoft YaHei",sans-serif';
     ctx.fillText(value, x + w2 / 2, y + h2 - 15);
     ctx.textAlign = 'left';
     ctx.restore();
@@ -933,7 +933,7 @@
     if (mm.noteT > 0 && mm.note) {
       ctx.save();
       ctx.globalAlpha = Math.min(1, mm.noteT * 3);
-      ctx.font = '700 13px "Microsoft YaHei",sans-serif';
+      ctx.font = '700 13px "Noto Sans SC","Microsoft YaHei",sans-serif';
       var tw = ctx.measureText(mm.note).width;
       var bw = tw + 20, bh = 26;
       var bx2 = mm.dir > 0 ? mm.x + 26 : mm.x - 26 - bw;

@@ -4,7 +4,7 @@
   --paper:var(--tx-paper);
   --sheet:var(--tx-sheet);
   --ink:var(--tx-ink);
-  --ink-2:#5b5750; /* 迁移期：S6 收敛到 --tx-ink-2（#4b463d） */
+  --ink-2:var(--tx-ink-2);
   --yellow:var(--tx-yellow);
   --blue:var(--tx-blue);
   --coral:var(--tx-coral);
@@ -40,20 +40,20 @@ a{color:inherit}
 .back{
   flex:none;display:inline-flex;align-items:center;height:28px;padding:0 10px;
   border:2px solid var(--ink);background:var(--sheet);text-decoration:none;
-  font-size:12px;font-weight:700;letter-spacing:.06em;box-shadow:2px 2px 0 var(--ink);
+  font-size:var(--tx-fs-caption);font-weight:700;letter-spacing:.06em;box-shadow:2px 2px 0 var(--ink);
   transition:transform .12s,box-shadow .12s;
 }
 .back:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--ink)}
 .brand{display:flex;align-items:baseline;gap:10px;min-width:0}
-.brand b{font-family:var(--heavy);font-size:24px;letter-spacing:.04em}
-.brand span{font-size:12px;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.brand b{font-family:var(--heavy);font-size:var(--tx-fs-title);letter-spacing:.04em}
+.brand span{font-size:var(--tx-fs-caption);color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .stats{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
 .stat{
   display:flex;flex-direction:column;align-items:flex-end;gap:1px;
   border-left:2px solid rgba(37,37,37,.25);padding-left:10px;min-width:82px;
 }
-.stat em{font-style:normal;font-size:11px;letter-spacing:.08em;color:var(--ink-2)}
-.stat b{font-size:19px;font-variant-numeric:tabular-nums}
+.stat em{font-style:normal;font-size:var(--tx-fs-caption);letter-spacing:.08em;color:var(--ink-2)}
+.stat b{font-size:var(--tx-fs-title);font-variant-numeric:tabular-nums}
 
 /* ---------- 两栏 ---------- */
 .play{grid-area:play;display:grid;grid-template-columns:minmax(0,1fr) 336px;gap:14px;align-items:start}
@@ -62,7 +62,8 @@ a{color:inherit}
 canvas{display:block;width:100%;height:auto;touch-action:manipulation}
 
 /* 桌面端整页占一屏：画面收到视口高度里，底下的按钮条不会被顶出屏幕。
-   右侧面板比一屏长就自己滚；手机上仍按正常文档流往下排。 */
+   右侧面板比一屏长就自己滚；手机上仍按正常文档流往下排。
+   901/900 是同一刀的两面：901 起锁一屏，900 及以下回到文档流。 */
 @media (min-width:901px){
   body{overflow:hidden}
   .idle{height:100svh;grid-template-rows:auto minmax(0,1fr)}
@@ -80,7 +81,7 @@ canvas{display:block;width:100%;height:auto;touch-action:manipulation}
 .stage-foot{
   display:flex;align-items:center;gap:12px;flex-wrap:wrap;
   border:var(--edge);background:var(--sheet);box-shadow:4px 4px 0 var(--ink);
-  padding:9px 12px;font-size:13px;
+  padding:9px 12px;font-size:var(--tx-fs-body);
 }
 .stage-foot .grow{flex:1;min-width:120px}
 .meter{height:12px;border:2px solid var(--ink);background:var(--paper);overflow:hidden}
@@ -90,17 +91,17 @@ canvas{display:block;width:100%;height:auto;touch-action:manipulation}
 .panel{display:flex;flex-direction:column;gap:12px;min-width:0}
 .card{border:var(--edge);background:var(--sheet);box-shadow:4px 4px 0 var(--ink);padding:12px}
 .card h2{
-  margin:0 0 8px;font-family:var(--heavy);font-size:15px;letter-spacing:.06em;
+  margin:0 0 8px;font-family:var(--heavy);font-size:var(--tx-fs-body-lg);letter-spacing:.06em;
   display:flex;align-items:baseline;gap:8px;
 }
-.card h2 small{font-family:var(--mono);font-size:10px;font-weight:400;opacity:.55;letter-spacing:.06em}
-.card p{margin:0;font-size:12px;line-height:1.7;color:var(--ink-2)}
+.card h2 small{font-family:var(--mono);font-size:var(--tx-fs-micro);font-weight:400;opacity:.55;letter-spacing:.06em}
+.card p{margin:0;font-size:var(--tx-fs-caption);line-height:1.7;color:var(--ink-2)}
 .card p + .big{margin-top:9px}
 
 .big{
   width:100%;display:flex;align-items:center;justify-content:center;gap:6px;
   padding:10px 12px;border:2.5px solid var(--ink);background:var(--yellow);
-  font-family:var(--heavy);font-size:14px;letter-spacing:.02em;
+  font-family:var(--heavy);font-size:var(--tx-fs-body);letter-spacing:.02em;
   box-shadow:3px 3px 0 var(--ink);transition:transform .1s,box-shadow .1s;
 }
 .big:hover{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--ink)}
@@ -120,9 +121,9 @@ canvas{display:block;width:100%;height:auto;touch-action:manipulation}
 }
 .row:hover:not(:disabled){transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
 .row:disabled{opacity:.5;cursor:not-allowed;box-shadow:2px 2px 0 rgba(37,37,37,.4)}
-.row b{font-size:13px;line-height:1.25}
-.row .cost{font-family:var(--mono);font-size:11px;white-space:nowrap;color:var(--ink-2)}
-.row .desc{grid-column:1/-1;font-size:11px;line-height:1.5;color:var(--ink-2)}
+.row b{font-size:var(--tx-fs-body);line-height:1.25}
+.row .cost{font-family:var(--mono);font-size:var(--tx-fs-caption);white-space:nowrap;color:var(--ink-2)}
+.row .desc{grid-column:1/-1;font-size:var(--tx-fs-caption);line-height:1.5;color:var(--ink-2)}
 .row.owned{background:var(--green)}
 .row.owned .cost{color:var(--ink)}
 
@@ -130,28 +131,27 @@ canvas{display:block;width:100%;height:auto;touch-action:manipulation}
 .list{display:flex;flex-direction:column;gap:6px;max-height:260px;overflow:auto}
 .item{
   display:flex;align-items:center;gap:8px;padding:6px 8px;
-  border:2px solid var(--ink);background:var(--paper);font-size:12px;
+  border:2px solid var(--ink);background:var(--paper);font-size:var(--tx-fs-caption);
 }
 .item .dot{width:12px;height:12px;border:2px solid var(--ink);border-radius:50%;flex:none;background:var(--ink)}
 .item .nm{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.item .meta{margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--ink-2);white-space:nowrap}
+.item .meta{margin-left:auto;font-family:var(--mono);font-size:var(--tx-fs-micro);color:var(--ink-2);white-space:nowrap}
 
 /* 提示 */
 .toast{
   position:absolute;left:50%;top:14px;transform:translateX(-50%);
   padding:7px 14px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);
-  font-size:12px;letter-spacing:.04em;white-space:nowrap;pointer-events:none;
+  font-size:var(--tx-fs-caption);letter-spacing:.04em;white-space:nowrap;pointer-events:none;
   box-shadow:3px 3px 0 var(--coral);
 }
-.tips{font-size:11px;line-height:1.7;color:var(--ink-2)}
+.tips{font-size:var(--tx-fs-caption);line-height:1.7;color:var(--ink-2)}
 .kbd{
   display:inline-block;padding:0 5px;border:1.5px solid var(--ink);background:var(--paper);
-  font-family:var(--mono);font-size:10px;
+  font-family:var(--mono);font-size:var(--tx-fs-micro);
 }
 
 @media (max-width:900px){
   .play{grid-template-columns:minmax(0,1fr)}
   .stat{min-width:64px}
   .brand span{display:none}
-  .brand b{font-size:20px}
 }

@@ -7,6 +7,7 @@
  *   4. src/ui（strict 区）不出现裸色/裸字号/裸阴影/裸圆角/裸层级
  *   5. 字号下限：strict 区禁止 < 11px；全站统计 < 12px 的声明数
  *   6. !important 与 z-index 白名单
+ *   7. 断点值白名单：新增断点必须先登记理由
  *
  * 用法：node scripts/qa-design-lint.mjs [--json]
  * 退出码：有 error 时为 1。
@@ -125,6 +126,27 @@ for (const rel of siteCss) {
 if (totals.important > 20) warn('全站', `!important 共 ${totals.important} 处（基线 20，只许减）`);
 if (totals.tiny > 122) warn('全站', `<12px 字号 ${totals.tiny} 处（基线 122，只许减）`);
 if (totals.hex > 300) warn('全站', `裸色值 ${totals.hex} 处（基线 ~300，只许减）`);
+
+/* ---------- 7. 断点白名单 ----------
+ * 断点值本身不是设计变量，随便加一个 780px 就是第四套排版逻辑。
+ * 已登记的每一条都在 DESIGN-SYSTEMS 第 9 节写了理由；要新增先登记再写代码。
+ */
+const BREAKPOINTS = {
+  'src/themes/hall/hall.css': [1100, 900, 600, 420],
+  'src/themes/hall/rogue/rogue.css': [1100, 900, 560, 561, 460, 1500],
+  'public/idle/core.css': [900, 901],
+};
+for (const [file, allowed] of Object.entries(BREAKPOINTS)) {
+  if (!fs.existsSync(path.join(ROOT, file))) continue;
+  const css = read(file);
+  const found = new Set();
+  for (const m of css.matchAll(/@media[^{]*?\b(?:min|max)-width\s*:\s*(\d+)px/g)) found.add(Number(m[1]));
+  for (const v of found) {
+    if (!allowed.includes(v)) {
+      err(file, `未登记的断点 ${v}px（已登记：${allowed.join(' / ')}），先写进 DESIGN-SYSTEMS 第 9 节`);
+    }
+  }
+}
 
 /* ---------- 输出 ---------- */
 const report = {

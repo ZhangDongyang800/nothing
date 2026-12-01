@@ -160,7 +160,7 @@ export function drawGame(g: Game): void {
       ctx.fillRect(-3, -2, 6, 5);
       ctx.restore();
       ctx.fillStyle = 'rgba(38,34,30,.62)';
-      ctx.font = `700 ${Math.round(12 / zoom)}px "Microsoft YaHei", sans-serif`;
+      ctx.font = `700 ${Math.round(12 / zoom)}px "Noto Sans SC", "Microsoft YaHei", sans-serif`;
       ctx.textAlign = 'center';
       ctx.strokeStyle = 'rgba(255,253,247,.9)';
       ctx.lineWidth = 3 / zoom;
@@ -178,12 +178,12 @@ export function drawGame(g: Game): void {
       ctx.closePath();
       ctx.fill(); ctx.stroke();
       ctx.fillStyle = INK;
-      ctx.font = 'bold 16px "Microsoft YaHei"';
+      ctx.font = 'bold 16px "Noto Sans SC", "Microsoft YaHei", sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText('商', 0, 14);
       ctx.restore();
       ctx.fillStyle = 'rgba(38,34,30,.62)';
-      ctx.font = `700 ${Math.round(12 / zoom)}px "Microsoft YaHei", sans-serif`;
+      ctx.font = `700 ${Math.round(12 / zoom)}px "Noto Sans SC", "Microsoft YaHei", sans-serif`;
       ctx.textAlign = 'center';
       ctx.strokeStyle = 'rgba(255,253,247,.9)';
       ctx.lineWidth = 3 / zoom;
@@ -549,7 +549,7 @@ export function drawGame(g: Game): void {
       if (alpha <= 0) continue
       const size = (t.kind === 'crit' ? t.size * 1.35 : t.size) / z
       ctx.globalAlpha = alpha
-      ctx.font = `900 ${size}px "Microsoft YaHei", "Noto Sans SC", sans-serif`
+      ctx.font = `900 ${size}px "Noto Sans SC", "Microsoft YaHei", sans-serif`
       /* 不用 strokeText：3px 描边会把 17px 的字芯一起吃进去，看起来发灰。
          改成在八个方向各印一层纸色，字芯完整，纸底上也永远有边。 */
       const halo = (t.kind === 'crit' ? 2.4 : 2) / z
@@ -1144,7 +1144,7 @@ function drawEvoCeremony(ctx: CanvasRenderingContext2D, g: Game, w: number, h: n
     ctx.globalAlpha = alpha;
     ctx.translate(w / 2, h * 0.34);
     ctx.scale(scale, scale);
-    ctx.font = '900 34px "Songti SC","SimSun",serif';
+    ctx.font = '900 34px "Noto Serif SC","Songti SC","SimSun",serif';
     const tw = ctx.measureText(g.evoName).width;
     ctx.fillStyle = 'rgba(255,248,232,.88)';
     ctx.fillRect(-tw / 2 - 18, -28, tw + 36, 56);
@@ -1171,7 +1171,7 @@ function drawTelegraphs(ctx: CanvasRenderingContext2D, g: Game): void {
     ctx.beginPath(); ctx.arc(b.x, wy, 11, 0, Math.PI * 2); ctx.fill()
     ctx.strokeStyle = RED; ctx.lineWidth = 2; ctx.stroke()
     ctx.fillStyle = RED
-    ctx.font = '900 15px "Microsoft YaHei", sans-serif'
+    ctx.font = '900 15px "Noto Sans SC", "Microsoft YaHei", sans-serif'
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle'
     ctx.fillText('!', b.x, wy + 1)
     ctx.restore()

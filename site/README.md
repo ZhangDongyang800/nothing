@@ -164,3 +164,4 @@ node scripts/clean-qa-shots.mjs --all    # 这一版验收结束，全清
 第四刀收墨潮的游戏壳：`≤600` 的顶栏内距从 4px 收到 8px，`≤420` 把「重开一局」收成 44×44 的 ↻ 图标按钮（带 `aria-label`）——360 / 320 宽下 ✕ 才完整留在视口里（原来 360 宽被裁掉一半）。同时清掉 S2 遗留的死选择器：`@media(max-width:600px)` 里还写着 `.bar-nav .tab`，而类名早已改成 `.tx-tab`，所以窄屏页签一直按桌面尺寸排版。`rogue.css` 里所有 9–11px 的注记换成 `--rg-fs-micro`(11，仅编号) 与 `--rg-fs-xs`(12)，脚注从 9px 提到 12px，选人卡下方也不再贴着「开始游戏」。
 
 同一刀把 `src/ui/` 里四个零调用方的原语删掉（Card / Kbd / StatHud / Meter），`--tx-card-h` 一并删，令牌 92 → 91，CSS 55.7 → 53.6 kB。删前删后像素差逐张比对完全一致——它们从来没有画出过任何像素。原语表现在就 5 个：Button、IconButton、Tag、Tabs、Ticket，全部有消费方。
+第五刀把 `/idle/` 与画布也拉回同一套刻度：`core.css` 里写死的 `#5b5750` 换成 `--tx-ink-2`，17 处 `10/11/13/15/19/24px` 归到 `caption / micro / body / body-lg / title`；稿子大亨与墨潮局内的 `ctx.font` 原本写死 Microsoft YaHei / SimHei，现在同样是 Noto 起头——页面与画布终于是一套字。`qa-design-lint.mjs` 新增第 7 项：断点值按文件白名单放行，新值直接报错，省得下次又悄悄长出 780px。
