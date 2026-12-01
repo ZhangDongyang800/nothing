@@ -26,3 +26,12 @@ node site/scripts/clean-qa-shots.mjs --dry    # 只列不删
 - 提交前先 `git status --short`：`.qa/`、`dist/`、`_*.mjs` 不该出现在列表里。
 - 只提交源码、文档与可复跑的 QA 脚本（`scripts/qa-*.mjs`、`scripts/probe-*.mjs`）。
 - 部署时间戳（`site/.deploy-ts.txt`）与临时 CSS 快照不进仓库。
+- **推送要走本地代理，且要显式传**：这台机器有 `HTTPS_PROXY=127.0.0.1:7897`，但 git 偶尔不认它，
+  直连会报 `TLS connect error: unexpected eof while reading`。可用命令：
+
+```powershell
+git -c http.proxy=http://127.0.0.1:7897 -c https.proxy=http://127.0.0.1:7897 -c http.version=HTTP/1.1 push origin main
+```
+
+- 线上发布不是 `git push`：静态站走 `/opt/txxt-sync/site/releases/<时间戳>` + 软链 `current`，
+  `current` 切换是原子操作，旧 release 保留，回滚就是再切一次软链。
