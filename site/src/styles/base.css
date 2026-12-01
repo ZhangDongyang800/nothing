@@ -1,11 +1,10 @@
+/* 旧变量名 → 令牌。令牌本身只在 styles/tokens.css 定义一次，
+   这里只做别名，避免 base / hall / games 各写一套字体栈。 */
 :root {
-  --font-sans: 'HarmonyOS Sans SC', 'PingFang SC', 'Source Han Sans SC', 'Microsoft YaHei',
-    'Segoe UI', system-ui, sans-serif;
-  --font-serif: 'Songti SC', 'Source Han Serif SC', 'Noto Serif SC', 'STSong', 'SimSun',
-    Georgia, 'Times New Roman', serif;
-  --font-mono: 'Cascadia Mono', 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Courier New',
-    monospace;
-  --font-heavy: 'Arial Black', 'Helvetica Neue', 'Microsoft YaHei', Arial, sans-serif;
+  --font-sans: var(--tx-font-sans);
+  --font-serif: var(--tx-font-serif);
+  --font-mono: var(--tx-font-mono);
+  --font-heavy: var(--tx-font-heavy);
 }
 
 *,
@@ -23,8 +22,8 @@ body {
   margin: 0;
   min-width: 320px;
   font-family: var(--font-sans);
-  color: #252525;
-  background: #fff8e8;
+  color: var(--tx-fg);
+  background: var(--tx-bg);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -81,14 +80,14 @@ button {
 }
 
 ::selection {
-  background: #ffd166;
-  color: #252525;
+  background: var(--tx-yellow);
+  color: var(--tx-ink);
 }
 
 :focus-visible {
-  outline: 2px solid currentColor;
+  outline: var(--tx-bw) solid currentColor;
   outline-offset: 3px;
-  border-radius: 2px;
+  border-radius: var(--tx-r-1);
 }
 
 .sr-only {

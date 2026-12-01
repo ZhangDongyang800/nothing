@@ -1,0 +1,336 @@
+/* ============================================================================
+   TxxT UI 原语 · 样式
+   ----------------------------------------------------------------------------
+   只读 src/styles/tokens.css 的令牌：这个文件里不出现任何色值、字号、阴影字面量。
+   规则由 scripts/qa-design-lint.mjs 检查（strict 清单）。
+   类是唯一契约：React 组件与 engine.ts 的 innerHTML 模板都用同一批 .tx-* 类。
+   ============================================================================ */
+
+/* ---------- Button ---------- */
+.tx-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--tx-s-3);
+  min-height: var(--tx-hit);
+  padding: 0 var(--tx-s-4);
+  border: var(--tx-bw) solid var(--tx-ink);
+  border-radius: var(--tx-r-0);
+  background: var(--tx-sheet);
+  color: var(--tx-ink);
+  font-family: var(--tx-font-sans);
+  font-size: var(--tx-fs-caption);
+  font-weight: var(--tx-fw-medium);
+  line-height: var(--tx-lh-tight);
+  letter-spacing: 0.04em;
+  box-shadow: var(--tx-sh-1);
+  cursor: pointer;
+  transition: transform var(--tx-t-fast) var(--tx-ease),
+    box-shadow var(--tx-t-fast) var(--tx-ease), background var(--tx-t-fast) var(--tx-ease);
+}
+.tx-btn:hover {
+  transform: translate(1px, 1px);
+  box-shadow: var(--tx-sh-hover);
+}
+.tx-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: var(--tx-sh-none);
+}
+.tx-btn:disabled,
+.tx-btn[aria-disabled='true'] {
+  color: var(--tx-fg-disabled);
+  border-color: var(--tx-fg-disabled);
+  box-shadow: var(--tx-sh-none);
+  transform: none;
+  cursor: not-allowed;
+}
+
+.tx-btn--primary {
+  background: var(--tx-ink);
+  color: var(--tx-paper);
+  box-shadow: var(--tx-sh-accent);
+}
+.tx-btn--primary:disabled {
+  background: var(--tx-sheet);
+  color: var(--tx-fg-disabled);
+  border-color: var(--tx-fg-disabled);
+  box-shadow: var(--tx-sh-none);
+}
+.tx-btn--ghost {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+.tx-btn--ghost:hover {
+  background: var(--tx-paper-tint);
+  box-shadow: none;
+}
+.tx-btn--danger {
+  background: var(--tx-danger);
+  color: var(--tx-paper);
+  box-shadow: var(--tx-sh-1);
+}
+
+.tx-btn--s {
+  min-height: 28px;
+  padding: 0 var(--tx-s-4);
+  font-size: var(--tx-fs-caption);
+}
+.tx-btn--m {
+  min-height: var(--tx-hit);
+}
+.tx-btn--l {
+  min-height: var(--tx-tap);
+  padding: 0 var(--tx-s-5);
+  font-size: var(--tx-fs-body);
+}
+.tx-btn--block {
+  width: 100%;
+}
+
+/* ---------- IconButton ---------- */
+.tx-icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: var(--tx-hit);
+  height: var(--tx-hit);
+  padding: 0;
+  border: var(--tx-bw) solid var(--tx-ink);
+  border-radius: var(--tx-r-0);
+  background: var(--tx-sheet);
+  color: var(--tx-ink);
+  box-shadow: var(--tx-sh-1);
+  cursor: pointer;
+  transition: transform var(--tx-t-fast) var(--tx-ease),
+    box-shadow var(--tx-t-fast) var(--tx-ease);
+}
+.tx-icon-btn:hover {
+  transform: translate(1px, 1px);
+  box-shadow: var(--tx-sh-hover);
+}
+.tx-icon-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: var(--tx-sh-none);
+}
+.tx-icon-btn--l {
+  width: var(--tx-tap);
+  height: var(--tx-tap);
+}
+.tx-icon-btn:disabled {
+  color: var(--tx-fg-disabled);
+  border-color: var(--tx-fg-disabled);
+  box-shadow: var(--tx-sh-none);
+  transform: none;
+  cursor: not-allowed;
+}
+
+/* ---------- Tag ---------- */
+.tx-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--tx-s-1);
+  padding: var(--tx-s-1) var(--tx-s-3);
+  border: var(--tx-bw-hair) solid var(--tx-ink);
+  border-radius: var(--tx-r-0);
+  background: var(--tx-sheet);
+  color: var(--tx-ink-2);
+  font-family: var(--tx-font-sans);
+  font-size: var(--tx-fs-caption);
+  line-height: var(--tx-lh-snug);
+  white-space: nowrap;
+}
+.tx-tag--mono {
+  font-family: var(--tx-font-mono);
+  font-size: var(--tx-fs-micro);
+  letter-spacing: 0.12em;
+}
+
+/* ---------- Kbd ---------- */
+.tx-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--tx-s-5);
+  padding: var(--tx-s-1) var(--tx-s-2);
+  border: var(--tx-bw-hair) solid var(--tx-ink);
+  border-radius: var(--tx-r-1);
+  background: var(--tx-sheet);
+  color: var(--tx-ink-2);
+  font-family: var(--tx-font-mono);
+  font-size: var(--tx-fs-micro);
+  line-height: 1;
+  box-shadow: var(--tx-sh-hover);
+}
+
+/* ---------- Tabs ---------- */
+.tx-tabs {
+  display: flex;
+  align-items: center;
+  gap: var(--tx-s-2);
+}
+.tx-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--tx-s-2);
+  min-height: var(--tx-hit);
+  padding: 0 var(--tx-s-4);
+  border: var(--tx-bw) solid var(--tx-ink);
+  border-radius: var(--tx-r-0);
+  background: var(--tx-sheet);
+  color: var(--tx-ink);
+  font-family: var(--tx-font-mono);
+  font-size: var(--tx-fs-caption);
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: var(--tx-sh-1);
+  transition: transform var(--tx-t-fast) var(--tx-ease),
+    box-shadow var(--tx-t-fast) var(--tx-ease), background var(--tx-t-fast) var(--tx-ease);
+}
+.tx-tab:hover {
+  transform: translate(1px, 1px);
+  box-shadow: var(--tx-sh-hover);
+}
+.tx-tab[aria-selected='true'] {
+  background: var(--tx-ink);
+  color: var(--tx-paper);
+  box-shadow: var(--tx-sh-accent);
+}
+.tx-tab__badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: var(--tx-s-5);
+  height: var(--tx-s-5);
+  padding: 0 var(--tx-s-1);
+  background: var(--tx-ink);
+  color: var(--tx-paper);
+  font-size: var(--tx-fs-micro);
+  line-height: 1;
+}
+.tx-tab[aria-selected='true'] .tx-tab__badge {
+  background: var(--tx-paper);
+  color: var(--tx-ink);
+}
+
+/* ---------- Card ---------- */
+.tx-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--tx-s-3);
+  padding: var(--tx-s-5);
+  border: var(--tx-bw-frame) solid var(--tx-ink);
+  border-radius: var(--tx-r-0);
+  background: var(--tx-sheet);
+  color: var(--tx-ink);
+  box-shadow: var(--tx-sh-2);
+}
+.tx-card__media {
+  overflow: clip;
+  aspect-ratio: 4 / 3;
+  margin: calc(var(--tx-s-5) * -1) calc(var(--tx-s-5) * -1) 0;
+  border-bottom: var(--tx-bw-frame) solid var(--tx-ink);
+  background: var(--tx-paper);
+}
+.tx-card__media > * {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.tx-card__eyebrow {
+  font-family: var(--tx-font-mono);
+  font-size: var(--tx-fs-micro);
+  letter-spacing: 0.14em;
+  color: var(--tx-ink-3);
+}
+.tx-card__title {
+  margin: 0;
+  font-family: var(--tx-font-heavy);
+  font-size: var(--tx-fs-title);
+  font-weight: var(--tx-fw-heavy);
+  line-height: var(--tx-lh-tight);
+  letter-spacing: -0.01em;
+}
+.tx-card__desc {
+  margin: 0;
+  max-width: var(--tx-reading);
+  font-size: var(--tx-fs-caption);
+  line-height: var(--tx-lh-relaxed);
+  color: var(--tx-ink-2);
+}
+.tx-card__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--tx-s-2);
+}
+.tx-card__action {
+  margin-top: auto;
+  padding-top: var(--tx-s-2);
+}
+.tx-card--s {
+  padding: var(--tx-s-4);
+  gap: var(--tx-s-2);
+}
+.tx-card--s .tx-card__media {
+  margin: calc(var(--tx-s-4) * -1) calc(var(--tx-s-4) * -1) 0;
+}
+.tx-card--l {
+  padding: var(--tx-s-6);
+  gap: var(--tx-s-4);
+}
+.tx-card--l .tx-card__title {
+  font-size: var(--tx-fs-title-lg);
+}
+.tx-card--flat {
+  box-shadow: none;
+}
+
+/* ---------- StatHud ---------- */
+.tx-hud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--tx-s-4);
+  font-family: var(--tx-font-mono);
+  font-size: var(--tx-fs-caption);
+  color: var(--tx-ink-2);
+}
+.tx-hud__item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--tx-s-2);
+  white-space: nowrap;
+}
+.tx-hud__label {
+  font-size: var(--tx-fs-caption);
+  letter-spacing: 0.06em;
+}
+.tx-hud__value {
+  font-size: var(--tx-fs-body-lg);
+  font-weight: var(--tx-fw-medium);
+  color: var(--tx-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Meter ---------- */
+.tx-meter {
+  display: flex;
+  align-items: center;
+  gap: var(--tx-s-3);
+  width: 100%;
+  font-size: var(--tx-fs-caption);
+  color: var(--tx-ink-2);
+}
+.tx-meter__track {
+  position: relative;
+  flex: 1;
+  height: var(--tx-s-3);
+  border: var(--tx-bw-hair) solid var(--tx-ink);
+  background: var(--tx-sheet);
+}
+.tx-meter__fill {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  background: var(--tx-accent);
+}

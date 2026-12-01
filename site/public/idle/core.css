@@ -1,0 +1,157 @@
+/* 墨墨区四款挂机游戏的共用外壳。每个游戏只负责自己的台面和数字，骨架都在这里。 */
+/* 令牌来自 /tokens.css（由 scripts/build-tokens.mjs 生成），本文件只做别名。 */
+:root{
+  --paper:var(--tx-paper);
+  --sheet:var(--tx-sheet);
+  --ink:var(--tx-ink);
+  --ink-2:#5b5750; /* 迁移期：S6 收敛到 --tx-ink-2（#4b463d） */
+  --yellow:var(--tx-yellow);
+  --blue:var(--tx-blue);
+  --coral:var(--tx-coral);
+  --green:var(--tx-green);
+  --edge:var(--tx-bw-frame) solid var(--tx-ink);
+  --shadow:var(--tx-sh-3);
+  /* 2026-12-01：主站字族已统一为 Noto 起头，这里不再保留例外，直接吃令牌 */
+  --font:var(--tx-font-sans);
+  --heavy:var(--tx-font-heavy);
+  --mono:var(--tx-font-mono);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:var(--paper);color:var(--ink);font-family:var(--font);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+button{font-family:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+
+.idle{
+  max-width:1380px;margin:0 auto;padding:14px;
+  display:grid;gap:14px;
+  grid-template-areas:"top" "play";
+}
+
+/* ---------- 顶栏 ---------- */
+.top{
+  grid-area:top;display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+  border:var(--edge);background:var(--sheet);box-shadow:var(--shadow);
+  padding:10px 14px;
+}
+.back{
+  flex:none;display:inline-flex;align-items:center;height:28px;padding:0 10px;
+  border:2px solid var(--ink);background:var(--sheet);text-decoration:none;
+  font-size:12px;font-weight:700;letter-spacing:.06em;box-shadow:2px 2px 0 var(--ink);
+  transition:transform .12s,box-shadow .12s;
+}
+.back:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--ink)}
+.brand{display:flex;align-items:baseline;gap:10px;min-width:0}
+.brand b{font-family:var(--heavy);font-size:24px;letter-spacing:.04em}
+.brand span{font-size:12px;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stats{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+.stat{
+  display:flex;flex-direction:column;align-items:flex-end;gap:1px;
+  border-left:2px solid rgba(37,37,37,.25);padding-left:10px;min-width:82px;
+}
+.stat em{font-style:normal;font-size:11px;letter-spacing:.08em;color:var(--ink-2)}
+.stat b{font-size:19px;font-variant-numeric:tabular-nums}
+
+/* ---------- 两栏 ---------- */
+.play{grid-area:play;display:grid;grid-template-columns:minmax(0,1fr) 336px;gap:14px;align-items:start}
+.stage-wrap{display:flex;flex-direction:column;gap:10px;min-width:0}
+.stage-box{position:relative;border:var(--edge);box-shadow:var(--shadow);background:var(--sheet);overflow:hidden}
+canvas{display:block;width:100%;height:auto;touch-action:manipulation}
+
+/* 桌面端整页占一屏：画面收到视口高度里，底下的按钮条不会被顶出屏幕。
+   右侧面板比一屏长就自己滚；手机上仍按正常文档流往下排。 */
+@media (min-width:901px){
+  body{overflow:hidden}
+  .idle{height:100svh;grid-template-rows:auto minmax(0,1fr)}
+  .play{min-height:0;align-items:stretch;grid-template-rows:minmax(0,1fr)}
+  .stage-wrap{min-height:0}
+  .stage-box{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;
+    border:0;box-shadow:none;background:transparent}
+  .stage-box canvas{width:auto;height:auto;max-width:100%;max-height:100%;
+    border:3px solid var(--ink);box-shadow:8px 8px 0 rgba(37,37,37,.16)}
+  .panel{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:2px;
+    scrollbar-width:thin;scrollbar-color:rgba(37,37,37,.45) transparent}
+  .panel::-webkit-scrollbar{width:9px}
+  .panel::-webkit-scrollbar-thumb{background:rgba(37,37,37,.4);border:2px solid transparent;background-clip:content-box}
+}
+.stage-foot{
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  border:var(--edge);background:var(--sheet);box-shadow:4px 4px 0 var(--ink);
+  padding:9px 12px;font-size:13px;
+}
+.stage-foot .grow{flex:1;min-width:120px}
+.meter{height:12px;border:2px solid var(--ink);background:var(--paper);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--ink);transition:width .16s linear}
+
+/* ---------- 右栏 ---------- */
+.panel{display:flex;flex-direction:column;gap:12px;min-width:0}
+.card{border:var(--edge);background:var(--sheet);box-shadow:4px 4px 0 var(--ink);padding:12px}
+.card h2{
+  margin:0 0 8px;font-family:var(--heavy);font-size:15px;letter-spacing:.06em;
+  display:flex;align-items:baseline;gap:8px;
+}
+.card h2 small{font-family:var(--mono);font-size:10px;font-weight:400;opacity:.55;letter-spacing:.06em}
+.card p{margin:0;font-size:12px;line-height:1.7;color:var(--ink-2)}
+.card p + .big{margin-top:9px}
+
+.big{
+  width:100%;display:flex;align-items:center;justify-content:center;gap:6px;
+  padding:10px 12px;border:2.5px solid var(--ink);background:var(--yellow);
+  font-family:var(--heavy);font-size:14px;letter-spacing:.02em;
+  box-shadow:3px 3px 0 var(--ink);transition:transform .1s,box-shadow .1s;
+}
+.big:hover{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--ink)}
+.big:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+.big b{font-variant-numeric:tabular-nums}
+.big.ghost{background:var(--sheet)}
+.big:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:3px 3px 0 var(--ink)}
+
+/* 商店行 */
+.shop{display:flex;flex-direction:column;gap:7px}
+.row{
+  display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center;
+  width:100%;text-align:left;padding:8px 10px;
+  border:2px solid var(--ink);background:var(--sheet);
+  box-shadow:2px 2px 0 var(--ink);
+  transition:transform .1s,box-shadow .1s,background .12s;
+}
+.row:hover:not(:disabled){transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
+.row:disabled{opacity:.5;cursor:not-allowed;box-shadow:2px 2px 0 rgba(37,37,37,.4)}
+.row b{font-size:13px;line-height:1.25}
+.row .cost{font-family:var(--mono);font-size:11px;white-space:nowrap;color:var(--ink-2)}
+.row .desc{grid-column:1/-1;font-size:11px;line-height:1.5;color:var(--ink-2)}
+.row.owned{background:var(--green)}
+.row.owned .cost{color:var(--ink)}
+
+/* 小列表（图鉴、我的动物、部队） */
+.list{display:flex;flex-direction:column;gap:6px;max-height:260px;overflow:auto}
+.item{
+  display:flex;align-items:center;gap:8px;padding:6px 8px;
+  border:2px solid var(--ink);background:var(--paper);font-size:12px;
+}
+.item .dot{width:12px;height:12px;border:2px solid var(--ink);border-radius:50%;flex:none;background:var(--ink)}
+.item .nm{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .meta{margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--ink-2);white-space:nowrap}
+
+/* 提示 */
+.toast{
+  position:absolute;left:50%;top:14px;transform:translateX(-50%);
+  padding:7px 14px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);
+  font-size:12px;letter-spacing:.04em;white-space:nowrap;pointer-events:none;
+  box-shadow:3px 3px 0 var(--coral);
+}
+.tips{font-size:11px;line-height:1.7;color:var(--ink-2)}
+.kbd{
+  display:inline-block;padding:0 5px;border:1.5px solid var(--ink);background:var(--paper);
+  font-family:var(--mono);font-size:10px;
+}
+
+@media (max-width:900px){
+  .play{grid-template-columns:minmax(0,1fr)}
+  .stat{min-width:64px}
+  .brand span{display:none}
+  .brand b{font-size:20px}
+}

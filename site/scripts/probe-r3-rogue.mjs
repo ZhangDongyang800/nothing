@@ -1,7 +1,7 @@
 import { chromium } from 'playwright-core'
 import fs from 'node:fs'
 
-const BASE = 'http://localhost:5273/'
+const BASE = process.env.QA_BASE || 'http://localhost:5273/'
 const OUT = 'D:/Projects/TxxT-Play/site/.qa/r3'
 const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe'
 fs.mkdirSync(OUT, { recursive: true })
@@ -12,8 +12,8 @@ const errs = []
 pg.on('console', m => { if (m.type() === 'error') errs.push(m.text()) })
 pg.on('pageerror', e => errs.push('PAGEERROR ' + e.message))
 
-await pg.goto(BASE, { waitUntil: 'networkidle' })
-await pg.click('.cab[data-game="rogue"]')
+await pg.goto(BASE + '#momo', { waitUntil: 'networkidle' })
+await pg.click('.momo-play[data-game="rogue"]')
 await pg.waitForTimeout(900)
 
 const has = await pg.evaluate(() => !!window.__rogue)

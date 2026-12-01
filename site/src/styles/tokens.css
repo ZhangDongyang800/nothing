@@ -1,0 +1,166 @@
+/* ============================================================================
+   TxxT 站点 · Design Tokens（唯一事实源）
+   ----------------------------------------------------------------------------
+   规则（由 scripts/qa-design-lint.mjs 检查）：
+
+   1. 只有本文件允许写颜色字面量。页面 / 组件只读 --tx-*。
+   2. canvas 端读 src/styles/tokens.ts（由 scripts/build-tokens.mjs 从本文件生成），
+      不允许在 TS 里手写色号。
+   3. 独立整页（public/ink、public/idle/*）读 public/tokens.css（同一脚本生成），
+      由各自的 index.html 以 <link> 引入。
+   4. 改色 / 改字号 → 跑 `npm run tokens`，同步 tokens.ts 与 public/tokens.css。
+
+   命名：--tx-<类别>-<序位>。序位越小越基础；语义层放最后，页面优先读语义层。
+   ============================================================================ */
+
+:root {
+  /* ---------- 纸（页面底 → 纸面 → 提示底） ---------- */
+  --tx-paper: #fff8e8;          /* 页面底 */
+  --tx-sheet: #fffdf7;          /* 卡面、面板、控件底 */
+  --tx-paper-tint: #fff3cf;     /* 提示条、贴纸底 */
+  --tx-paper-line: #d9cfb8;     /* 纸上的细线（墨潮） */
+
+  /* ---------- 墨（正文 → 元信息 → 禁用） ---------- */
+  --tx-ink: #252525;            /* 正文、强边框、深底 */
+  --tx-ink-2: #4b463d;          /* 次级正文 */
+  --tx-ink-3: #6b6255;          /* 元信息（唯一允许当文字用的灰，5.6:1） */
+  --tx-ink-4: #9a9081;          /* 禁用、刻线，不许承载信息 */
+
+  /* ---------- 分隔线（三级，没有第四级） ---------- */
+  --tx-rule-1: rgba(37, 37, 37, 0.16); /* 发丝线：行分隔、格线 */
+  --tx-rule-2: rgba(37, 37, 37, 0.32); /* 结构线：卡内分区 */
+  --tx-rule-3: rgba(37, 37, 37, 0.64); /* 强线：外框替代 */
+
+  /* ---------- 品牌六色 + 两枚深色 ---------- */
+  --tx-yellow: #ffd166;         /* 游戏区强调、贴纸、金 */
+  --tx-blue: #9cc7f5;           /* 工具、信息 */
+  --tx-blue-deep: #3f5c86;      /* 深底上的蓝（墨潮武器） */
+  --tx-coral: #f28b82;          /* 应用区强调、下载 */
+  --tx-coral-deep: #e8543f;     /* 墨兽 / 墨潮的深珊瑚（强调文字） */
+  --tx-green: #a8c7a0;          /* 成功、墨墨区 */
+  --tx-green-deep: #4f7757;     /* 深底上的绿（墨潮被动、特产） */
+  --tx-gold: #c79a2e;           /* 金：最高记录、奖励 */
+  --tx-red: #b5342b;            /* 危险、失败、墨潮进化 */
+
+  /* ---------- 语义层（页面只读这一层） ---------- */
+  --tx-bg: var(--tx-paper);
+  --tx-surface: var(--tx-sheet);
+  --tx-fg: var(--tx-ink);
+  --tx-fg-muted: var(--tx-ink-3);
+  --tx-fg-disabled: var(--tx-ink-4);
+  --tx-line: var(--tx-ink);
+  --tx-accent: var(--tx-coral);     /* 区级强调：应用=珊瑚 / 游戏=黄 / 墨墨=绿 */
+  --tx-accent-ink: var(--tx-ink);   /* 强调底上的字色 */
+  --tx-danger: var(--tx-red);
+  --tx-ok: var(--tx-green-deep);
+
+  /* ---------- 字体（四套：黑 / 重黑 / 等宽 / 宋） ---------- */
+  /* 2026-12-01 全站统一 Noto 起头：主站、`/idle/*`、墨潮同一套字族，
+     同一个字在哪个页面都一样宽 —— 之前主站以 Segoe UI 起头、挂机页以 Noto 起头，
+     同一段文案换页就重排，这才是「文档一套、实现一套」看不见的那一半。
+     往后是缺字体时的回落：PingFang（mac）→ 思源 → 雅黑，字形接近，不会掉到匿名默认体。
+     **注意**：这是"本机装了就一致"的方案；要跨机器逐像素一致得自带 webfont 子集（约 2MB），
+     与「dist 只有 js 与 css」的资源口径冲突，本轮不做（设计系统第 9 节登记）。 */
+  --tx-font-sans: 'Noto Sans SC', 'PingFang SC', 'Source Han Sans SC', 'Microsoft YaHei',
+    'Segoe UI', system-ui, sans-serif;
+  --tx-font-heavy: 'Noto Sans SC', 'PingFang SC', 'Source Han Sans SC', 'Microsoft YaHei', Arial,
+    sans-serif;
+  --tx-font-mono: 'Cascadia Mono', 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Courier New',
+    monospace;
+  --tx-font-serif: 'Noto Serif SC', 'Songti SC', 'Source Han Serif SC', 'STSong', 'SimSun',
+    Georgia, 'Times New Roman', serif;
+
+  /* ---------- 字号（8 级；11px 只给等宽编号与角标） ---------- */
+  --tx-fs-micro: 11px;          /* 编号、角标 —— 唯一允许 11px 的文字 */
+  --tx-fs-caption: 12px;        /* 元信息、卡片说明、按钮 */
+  --tx-fs-body: 14px;           /* 正文 */
+  --tx-fs-body-lg: 16px;        /* 引导句、局内读数 */
+  --tx-fs-title: 20px;          /* 卡名、区头小标题 */
+  --tx-fs-title-lg: 28px;       /* 货架区标题 */
+  --tx-fs-display: 40px;        /* 一级标题（小屏） */
+  --tx-fs-hero: clamp(40px, 5vw, 64px); /* 只给应用区 */
+
+  /* ---------- 行高（4 档） ---------- */
+  --tx-lh-tight: 1.1;
+  --tx-lh-snug: 1.25;
+  --tx-lh-base: 1.5;
+  --tx-lh-relaxed: 1.65;
+
+  /* ---------- 字重（3 档） ---------- */
+  --tx-fw-body: 400;
+  --tx-fw-medium: 600;
+  --tx-fw-heavy: 900;
+
+  /* ---------- 间距（4 的倍数；2 只用于描边内缩） ---------- */
+  --tx-s-1: 2px;
+  --tx-s-2: 4px;
+  --tx-s-3: 8px;
+  --tx-s-4: 12px;
+  --tx-s-5: 16px;
+  --tx-s-6: 24px;
+  --tx-s-7: 32px;
+  --tx-s-8: 48px;
+  --tx-s-9: 64px;
+  --tx-s-10: 96px;
+
+  /* ---------- 边框（三级） ---------- */
+  --tx-bw-hair: 1px;
+  --tx-bw: 2px;
+  --tx-bw-frame: 3px;
+  --tx-edge: var(--tx-bw-frame) solid var(--tx-ink);
+
+  /* ---------- 圆角（只有四种，装饰插画内部不受限） ---------- */
+  --tx-r-0: 0;
+  --tx-r-1: 2px;
+  --tx-r-2: 4px;
+  --tx-r-full: 999px;
+
+  /* ---------- 阴影（四种硬影 + 强调影，只有这五种） ---------- */
+  --tx-sh-1: 2px 2px 0 var(--tx-ink);              /* 小控件 */
+  --tx-sh-2: 3px 3px 0 var(--tx-ink);              /* 按钮、卡片 */
+  --tx-sh-3: 6px 6px 0 var(--tx-ink);              /* 面板、整页外壳 */
+  --tx-sh-soft: 5px 5px 0 rgba(37, 37, 37, 0.16);  /* 台面预览，不抢边 */
+  --tx-sh-hover: 1px 1px 0 var(--tx-ink);           /* 悬停：抬 1px */
+  --tx-sh-accent: 2px 2px 0 var(--tx-accent);      /* 选中、下载 */
+  --tx-sh-none: 0 0 0 var(--tx-ink);               /* 按下 / 禁用 */
+
+  /* ---------- 尺寸 ---------- */
+  --tx-container: 1520px;
+  --tx-bar-h: 56px;             /* 顶栏（桌面） */
+  --tx-bar-h-mobile: 52px;      /* 顶栏（≤600） */
+  --tx-shell-bar-h: 48px;       /* 整屏游戏壳顶栏 */
+  --tx-tap: 44px;               /* 触屏最小命中区 */
+  --tx-hit: 32px;               /* 桌面最小命中区 */
+  --tx-card-h: clamp(184px, 24vh, 232px); /* 货架卡高 */
+  --tx-reading: 68ch;           /* 说明文字最大行宽 */
+
+  /* ---------- 动效（三档时长 + 一条缓动） ---------- */
+  --tx-t-fast: 90ms;
+  --tx-t-base: 160ms;
+  --tx-t-slow: 240ms;
+  --tx-ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+
+  /* ---------- 层级（6 层，不许出现第 7 个） ---------- */
+  --tx-z-stage: 0;
+  --tx-z-stage-ui: 10;
+  --tx-z-bar: 20;
+  --tx-z-sheet: 30;
+  --tx-z-dialog: 40;
+  --tx-z-toast: 50;
+}
+
+/* 触屏不缩字号，只抬命中区 */
+@media (pointer: coarse) {
+  :root {
+    --tx-hit: var(--tx-tap);
+  }
+}
+
+/* 减少动态：时长归零，保留透明度变化 */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --tx-t-fast: 1ms;
+    --tx-t-base: 1ms;
+    --tx-t-slow: 1ms;
+  }
+}

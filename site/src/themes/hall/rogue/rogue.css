@@ -12,18 +12,17 @@
  */
 
 .rg {
-  /* ---- 颜色（沿用机台厅口径） ---- */
-  --paper: #fff8e8;
-  --sheet: #fffdf7;
-  --ink: #252525;
-  --line: #d9cfb8;
-  --coral: #e8543f;
-  --gold: #c79a2e;
-  --green: #4f7757;
-  --blue: #3f5c86;
-  --mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", "Consolas", monospace;
-  --heavy: "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", system-ui, sans-serif;
-
+  /* ---- 颜色：全部来自 src/styles/tokens.css ---- */
+  --paper: var(--tx-paper);
+  --sheet: var(--tx-sheet);
+  --ink: var(--tx-ink);
+  --line: var(--tx-paper-line);
+  --coral: var(--tx-coral-deep);
+  --gold: var(--tx-gold);
+  --green: var(--tx-green-deep);
+  --blue: var(--tx-blue-deep);
+  --mono: var(--tx-font-mono);
+  --heavy: var(--tx-font-sans);
   /* ---- 尺寸规范：一处改，全盘跟着走 ---- */
   --rg-gap: clamp(10px, 0.95vw, 18px);
   --rg-gap-s: clamp(6px, 0.5vw, 10px);
@@ -41,9 +40,9 @@
   --rg-fs-hero: clamp(24px, 2.3vw, 38px);    /* 换屏大标题 */
 
   /* ---- 语义色：按"升级类型"分，不按单件物品分 ---- */
-  --rg-sem-weapon: #3f5c86;
-  --rg-sem-passive: #4f7757;
-  --rg-sem-evolve: #b5342b;
+  --rg-sem-weapon: var(--tx-blue-deep);
+  --rg-sem-passive: var(--tx-green-deep);
+  --rg-sem-evolve: var(--tx-red);
   --rg-sem-fill: #8a6a3a;
 
   position: absolute;

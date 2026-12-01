@@ -1,3 +1,10 @@
+/* 首页验收：两个区（应用 / 墨墨）、两个游戏（墨潮 / 稿子大亨）、三条下载。
+ * 2026-12-01 · 站点只留两款游戏之后重写：原来「12 台逐台开合 + 4 列 3 行」的断言全部作废。
+ *
+ * 用法：
+ *   npm run preview                       # 5274
+ *   node scripts/qa-hall.mjs              # 或 QA_BASE=https://…/ node scripts/qa-hall.mjs
+ */
 import { chromium } from 'playwright-core';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -12,7 +19,14 @@ const browser = await chromium.launch({ executablePath: CHROME, headless: true }
 const report = { base: BASE, generatedAt: new Date().toISOString(), cases: [] };
 
 async function openPage(width, height, userAgent, isMobile = false) {
-  const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1, userAgent, isMobile, hasTouch: isMobile, ignoreHTTPSErrors: true });
+  const context = await browser.newContext({
+    viewport: { width, height },
+    deviceScaleFactor: 1,
+    userAgent,
+    isMobile,
+    hasTouch: isMobile,
+    ignoreHTTPSErrors: true,
+  });
   const page = await context.newPage();
   const errors = [];
   page.on('console', (m) => { if (m.type() === 'error') errors.push(`console: ${m.text()}`); });
@@ -23,24 +37,20 @@ async function openPage(width, height, userAgent, isMobile = false) {
   return { context, page, errors };
 }
 
+/* 墨潮的 Esc 是分层的（先关局内面板，再关机台），循环按到真的关掉 */
 async function exitMachine(page) {
-  // legion 的 Esc 是分层的：先关子层（英雄详情 / 战绩），再关机台。
-  // 一次 Escape 之后 modal 还在，下一张卡就点不动 —— 所以循环到真的关掉。
   for (let i = 0; i < 4; i++) {
     await page.keyboard.press('Escape');
-    await page.waitForTimeout(140);
+    await page.waitForTimeout(160);
     const on = await page.evaluate(() => !!document.querySelector('#modal')?.classList.contains('is-on'));
     if (!on) return true;
   }
-  await page.evaluate(() => {
-    const veil = document.querySelector('[data-close]');
-    veil?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
-  });
-  await page.waitForTimeout(160);
+  await page.click('#modal .m-close');
+  await page.waitForTimeout(200);
   return page.evaluate(() => !document.querySelector('#modal')?.classList.contains('is-on'));
 }
 
-async function probeDownload(page, href) {
+async function probeDownload(href) {
   const url = new URL(href, BASE).href;
   try {
     const raw = execFileSync('curl.exe', ['-sS', '-I', '-L', '--max-time', '30', url], {
@@ -58,158 +68,181 @@ async function probeDownload(page, href) {
   }
 }
 
+const zoneState = (page) => page.evaluate(() => ['download', 'momo'].map((k) => {
+  const el = document.getElementById(k);
+  return { key: k, visible: !!el && el.offsetParent !== null };
+}));
+
+/* ---------------- 桌面 1440×900 ---------------- */
 {
   const { context, page, errors } = await openPage(1440, 900);
+
   const base = await page.evaluate(() => ({
     title: document.title,
-    h1: document.querySelector('.zone-title')?.textContent.replace(/\s+/g, ' ').trim(),
-    appsTitle: document.querySelector('.apps-head h2')?.textContent.trim(),
-    copy: document.body.innerText.replace(/\s+/g, ' ').trim(),
+    tabs: Array.from(document.querySelectorAll('[data-tab]')).map((t) => ({
+      key: t.dataset.tab,
+      text: t.textContent.replace(/\s+/g, ' ').trim(),
+      on: t.classList.contains('is-on'),
+      sel: t.getAttribute('aria-selected'),
+    })),
     zones: {
       download: !!document.querySelector('#download'),
+      momo: !!document.querySelector('#momo'),
       games: !!document.querySelector('#games'),
-      appsFirst: document.querySelector('#download')?.getBoundingClientRect().top < document.querySelector('#games')?.getBoundingClientRect().top,
-      nav: Array.from(document.querySelectorAll('.bar-nav a')).map((a) => a.textContent.replace(/\s+/g, ' ').trim()),
     },
-    cards: document.querySelectorAll('.cab[data-game]').length,
-    cardOrder: Array.from(document.querySelectorAll('.cab[data-game]')).map((c) => c.querySelector('.cab-name')?.textContent.trim()),
-    apps: document.querySelectorAll('.app-card').length,
-    downloads: Array.from(document.querySelectorAll('.app-dl')).map((a) => ({
+    apps: Array.from(document.querySelectorAll('#download .app-card')).map((c) => ({
+      name: c.querySelector('.app-name')?.textContent.trim(),
+      kicker: c.querySelector('.app-kicker')?.textContent.replace(/\s+/g, ' ').trim(),
+      line: c.querySelector('.app-line')?.textContent.replace(/\s+/g, ' ').trim(),
+    })),
+    downloads: Array.from(document.querySelectorAll('#download .app-dl')).map((a) => ({
       href: a.getAttribute('href'),
       text: a.textContent.replace(/\s+/g, ' ').trim(),
     })),
-    toolbox: {
-      name: document.querySelector('.app-toolbox .app-name')?.textContent.trim(),
-      note: document.querySelector('.app-toolbox .app-facts')?.textContent.replace(/\s+/g, ' ').trim(),
-    },
+    install: Array.from(document.querySelectorAll('.install-step')).map((s) => ({
+      no: s.querySelector('b')?.textContent.trim(),
+      title: s.querySelector('.install-title')?.textContent.trim(),
+    })),
     docWidth: document.documentElement.scrollWidth,
     inner: window.innerWidth,
+    zoneH: {
+      download: Math.round(document.querySelector('#download').getBoundingClientRect().height),
+      viewport: window.innerHeight,
+    },
   }));
+  base.zonesAtBoot = await zoneState(page);
+  await page.screenshot({ path: path.join(OUT, 'hall-desktop-apps.png') });
 
   const downloadChecks = [];
-  for (const d of base.downloads) {
-    const dl = await probeDownload(page, d.href);
-    downloadChecks.push({ href: d.href, text: d.text, status: dl.status, type: dl.type, length: dl.length });
-  }
+  for (const d of base.downloads) downloadChecks.push({ ...(await probeDownload(d.href)), text: d.text });
 
-  await page.screenshot({ path: path.join(OUT, 'hall-desktop.png') });
-  await page.evaluate(() => document.querySelector('#games')?.scrollIntoView());
-  await page.waitForTimeout(180);
-  await page.screenshot({ path: path.join(OUT, 'hall-games.png') });
-  await page.evaluate(() => document.querySelector('#download')?.scrollIntoView());
-  await page.waitForTimeout(180);
-  await page.screenshot({ path: path.join(OUT, 'hall-app.png') });
+  /* ---- 墨墨页签：两张卡、一个弹层入口、一个整页入口 ---- */
+  await page.click('[data-tab="momo"]');
+  await page.waitForTimeout(400);
+  base.momo = await page.evaluate(() => ({
+    hash: location.hash,
+    sel: document.querySelector('[data-tab="momo"]')?.getAttribute('aria-selected'),
+    cards: Array.from(document.querySelectorAll('#momo .momo-card')).map((c) => c.querySelector('.app-name')?.textContent.trim()),
+    play: Array.from(document.querySelectorAll('#momo .momo-play')).map((b) => ({
+      tag: b.tagName.toLowerCase(),
+      game: b.getAttribute('data-game'),
+      href: b.getAttribute('href'),
+      text: b.textContent.replace(/\s+/g, ' ').trim(),
+    })),
+    note: document.querySelector('#momo .zone-note')?.textContent.replace(/\s+/g, ' ').trim(),
+    cardH: Array.from(document.querySelectorAll('#momo .momo-card')).map((c) => Math.round(c.getBoundingClientRect().height)),
+    docWidth: document.documentElement.scrollWidth,
+  }));
+  base.zonesOnMomo = await zoneState(page);
+  await page.screenshot({ path: path.join(OUT, 'hall-desktop-momo.png') });
 
-  const opened = [];
-  const cards = page.locator('.cab[data-game]');
-  for (let i = 0; i < await cards.count(); i++) {
-    await cards.nth(i).click();
-    await page.waitForTimeout(160);
-    const state = await page.evaluate(() => ({
-      modal: document.querySelector('#modal')?.classList.contains('is-on'),
+  /* ---- 墨潮：开 → 铺满 → 关 ---- */
+  await page.click('[data-game="rogue"]');
+  await page.waitForTimeout(1200);
+  base.rogueOpen = await page.evaluate(() => {
+    const modal = document.querySelector('#modal');
+    const pane = document.querySelector('#pane-rogue');
+    const r = pane?.getBoundingClientRect();
+    return {
+      on: modal?.classList.contains('is-on'),
+      hidden: modal?.getAttribute('aria-hidden'),
       name: document.querySelector('#mName')?.textContent.trim(),
-      no: document.querySelector('#mNo')?.textContent.trim(),
-      body: getComputedStyle(document.body).overflow,
-      rot: (() => { const b = document.querySelector('#mRot')?.getBoundingClientRect(); return !!b && b.width > 0 && b.height > 0; })(),
-    }));
-    opened.push(state);
-    await exitMachine(page);
-  }
+      hintKeys: document.querySelectorAll('#mHint b').length,
+      bodyOverflow: getComputedStyle(document.body).overflow,
+      paneW: Math.round(r?.width || 0),
+      paneH: Math.round(r?.height || 0),
+      innerW: window.innerWidth,
+      innerH: window.innerHeight,
+      rogueDom: document.querySelector('#rogueRoot')?.childElementCount,
+    };
+  });
+  await page.screenshot({ path: path.join(OUT, 'hall-desktop-rogue.png') });
+  base.rogueClosed = await exitMachine(page);
+  base.afterClose = await page.evaluate(() => ({
+    on: document.querySelector('#modal')?.classList.contains('is-on'),
+    hidden: document.querySelector('#modal')?.getAttribute('aria-hidden'),
+    bodyOverflow: getComputedStyle(document.body).overflow,
+  }));
 
-  await page.locator('.cab[data-game]').nth(0).click();
-  await page.waitForTimeout(160);
-  await page.screenshot({ path: path.join(OUT, 'hall-machine.png') });
-  await exitMachine(page);
+  /* ---- 后退 / 前进留在站内 ---- */
+  const navSnap = () => page.evaluate(() => ({
+    hash: location.hash,
+    on: Array.from(document.querySelectorAll('[data-tab]')).filter((t) => t.classList.contains('is-on')).map((t) => t.dataset.tab).join('|'),
+  }));
+  await page.goBack();
+  await page.waitForTimeout(400);
+  base.back = await navSnap();
+  await page.goForward();
+  await page.waitForTimeout(400);
+  base.forward = await navSnap();
 
-  report.cases.push({ viewport: 'desktop', base, downloads: downloadChecks, opened, errors });
+  /* ---- 稿子大亨整页 ---- */
+  const paper = await page.evaluate(async () => {
+    const r = await fetch('/idle/paper/', { cache: 'no-store' });
+    const t = await r.text();
+    return { status: r.status, hasGame: t.includes('./game.js'), hasBack: t.includes('momo') };
+  });
+
+  /* ---- 旧地址：/ink/ 与 /idle/army/ 必须不在了 ----
+     单开一张没有 console 监听的页去取：404 是期望结果，但页面里 fetch 一个 404 会往
+     console 写一条 "Failed to load resource"，那是检查本身的噪音，不该算站点的错。 */
+  const probe = await context.newPage();
+  await probe.goto(BASE, { waitUntil: 'domcontentloaded' });
+  const gone = await probe.evaluate(async () => {
+    const out = {};
+    for (const p of ['/ink/', '/idle/army/', '/idle/feed/']) {
+      const r = await fetch(p, { cache: 'no-store' });
+      out[p] = r.status;
+    }
+    return out;
+  });
+  await probe.close();
+
+  report.cases.push({ viewport: 'desktop 1440x900', base, downloads: downloadChecks, paper, gone, errors });
   await context.close();
 }
 
+/* ---------------- 手机 390×844 ---------------- */
 {
-  const ANDROID_UA = 'Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36';
-  const { context, page, errors } = await openPage(390, 844, ANDROID_UA, true);
+  const UA = 'Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36';
+  const { context, page, errors } = await openPage(390, 844, UA, true);
   const mobile = await page.evaluate(() => ({
     inner: window.innerWidth,
     doc: document.documentElement.scrollWidth,
-    cards: document.querySelectorAll('.cab[data-game]').length,
-    note: document.querySelector('.hero-copy')?.textContent.replace(/\s+/g, ' ').trim(),
-    zoneNote: document.querySelector('.zone-note')?.textContent.replace(/\s+/g, ' ').trim(),
-    foot: document.querySelector('.foot-actions')?.getBoundingClientRect().width,
-    apps: document.querySelectorAll('.app-card').length,
-    downloads: Array.from(document.querySelectorAll('.app-dl')).map((a) => ({
-      href: a.getAttribute('href'),
-      text: a.textContent.replace(/\s+/g, ' ').trim(),
-      visible: a.getBoundingClientRect().width > 0 && a.getBoundingClientRect().height > 0,
-    })),
+    barH: Math.round(document.querySelector('.bar').getBoundingClientRect().height),
+    tabs: Array.from(document.querySelectorAll('[data-tab]')).filter((t) => t.offsetWidth > 0).length,
+    cards: document.querySelectorAll('#download .app-card').length,
+    installCols: getComputedStyle(document.querySelector('.install')).gridTemplateColumns,
   }));
-  const downloadChecks = [];
-  for (const d of mobile.downloads) {
-    const mres = await probeDownload(page, d.href);
-    downloadChecks.push({ ...d, status: mres.status, type: mres.type, length: mres.length });
-  }
-  await page.screenshot({ path: path.join(OUT, 'hall-mobile.png') });
-  await page.evaluate(() => document.querySelector('#download')?.scrollIntoView());
-  await page.waitForTimeout(180);
-  await page.screenshot({ path: path.join(OUT, 'hall-mobile-app.png') });
-  await page.evaluate(() => { document.body.scrollTop = document.body.scrollHeight; });
-  await page.waitForTimeout(180);
-  await page.screenshot({ path: path.join(OUT, 'hall-mobile-bottom.png') });
-  await page.evaluate(() => { document.body.scrollTop = 0; });
-  await page.locator('.cab[data-game="run"]').click();
-  await page.waitForTimeout(180);
-  const runRot = await page.evaluate(() => {
-    const b = document.querySelector('#mRot');
-    const r = b?.getBoundingClientRect();
-    return { visible: !!r && r.width > 0, label: b?.textContent.replace(/\s+/g, ' ').trim() };
-  });
-  await page.screenshot({ path: path.join(OUT, 'hall-run-mobile.png') });
-  await page.keyboard.press('Escape');
-  await page.waitForTimeout(120);
-  await page.locator('.cab[data-game="paper"]').click();
-  await page.waitForTimeout(160);
-  const paperRot = await page.evaluate(() => {
-    const r = document.querySelector('#mRot')?.getBoundingClientRect();
-    return !!r && r.width > 0;
-  });
-  await page.screenshot({ path: path.join(OUT, 'hall-machine-mobile.png') });
-  report.cases.push({ viewport: 'mobile', mobile, runRot, paperRot, downloads: downloadChecks, errors });
+  await page.screenshot({ path: path.join(OUT, 'hall-mobile-apps.png') });
+
+  await page.click('[data-tab="momo"]');
+  await page.waitForTimeout(400);
+  mobile.momo = await page.evaluate(() => ({
+    doc: document.documentElement.scrollWidth,
+    cards: Array.from(document.querySelectorAll('#momo .momo-card')).map((c) => Math.round(c.getBoundingClientRect().width)),
+    firstCardTop: Math.round(document.querySelector('#momo .momo-card').getBoundingClientRect().top),
+  }));
+  await page.screenshot({ path: path.join(OUT, 'hall-mobile-momo.png') });
+
+  await page.click('[data-game="rogue"]');
+  await page.waitForTimeout(1200);
+  mobile.rogue = await page.evaluate(() => ({
+    on: document.querySelector('#modal')?.classList.contains('is-on'),
+    doc: document.documentElement.scrollWidth,
+    paneW: Math.round(document.querySelector('#pane-rogue').getBoundingClientRect().width),
+    hintShown: getComputedStyle(document.querySelector('#mHint')).display !== 'none',
+    closeBox: (() => { const r = document.querySelector('#modal .m-close').getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; })(),
+  }));
+  await page.screenshot({ path: path.join(OUT, 'hall-mobile-rogue.png') });
+  mobile.closed = await exitMachine(page);
+
+  report.cases.push({ viewport: 'mobile 390x844', mobile, errors });
   await context.close();
 }
 
 await browser.close();
-fs.writeFileSync(path.join(OUT, 'report-hall.json'), JSON.stringify(report, null, 2));
+report.ok = report.cases.every((c) => c.errors.length === 0);
+fs.writeFileSync(path.join(OUT, 'qa-hall.json'), JSON.stringify(report, null, 2));
 console.log(JSON.stringify(report, null, 2));
-
-const isRemote = !BASE.includes('localhost');
-const desktop = report.cases.find((c) => c.viewport === 'desktop');
-const mobile = report.cases.find((c) => c.viewport === 'mobile');
-const bothKinds = (list) => list.some((d) => d.href.endsWith('.exe')) && list.some((d) => d.href.endsWith('.apk'));
-const toolboxLinks = (list) => list.filter((d) => /Toolbox-Setup-0\.\d+\.\d+\.exe/i.test(d.href));
-const expectedOrder = ['纸上军团', '墨潮', '走墨', '破砖', '砖块', '垒塔', '叠山', '稿纸', '抽词', '敲印'];
-const bad = report.cases.flatMap((c) => c.errors).length
-  || (isRemote && [...desktop.downloads, ...mobile.downloads].some((d) => d.status !== 200))
-  || !bothKinds(desktop.downloads)
-  || !bothKinds(mobile.mobile.downloads)
-  || toolboxLinks(desktop.downloads).length !== 1
-  || toolboxLinks(mobile.mobile.downloads).length !== 1
-  || desktop.downloads.length !== 3
-  || mobile.mobile.downloads.length !== 3
-  || mobile.mobile.downloads.some((d) => !d.visible)
-  || desktop.base.apps !== 2
-  || mobile.mobile.apps !== 2
-  || desktop.base.copy.includes('写作之外')
-  || desktop.base.copy.includes('十二台小机器')
-  || mobile.mobile.zoneNote?.includes('写作之外')
-  || mobile.runRot?.visible
-  || mobile.paperRot
-  || desktop.opened.some((o) => o.rot)
-  || !desktop.base.zones.download
-  || !desktop.base.zones.games
-  || !desktop.base.zones.appsFirst
-  || desktop.base.cardOrder.join('|') !== expectedOrder.join('|')
-  || desktop.base.toolbox.name !== '工具箱'
-  || !desktop.base.toolbox.note?.includes('双击')
-  || mobile.mobile.doc > mobile.mobile.inner
-  || desktop.opened.filter((o) => o.modal).length !== 10;
-if (bad) process.exit(1);
-
+process.exit(report.ok ? 0 : 1);

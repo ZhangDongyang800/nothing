@@ -1,13 +1,13 @@
 import { chromium } from 'playwright-core'
 
-const BASE = 'http://localhost:5273/'
+const BASE = process.env.QA_BASE || 'http://localhost:5273/'
 const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe'
 const b = await chromium.launch({ executablePath: CHROME, headless: true })
 const pg = await b.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 })
 const errs = []
 pg.on('pageerror', e => errs.push(e.message))
-await pg.goto(BASE, { waitUntil: 'networkidle' })
-await pg.click('.cab[data-game="rogue"]')
+await pg.goto(BASE + '#momo', { waitUntil: 'networkidle' })
+await pg.click('.momo-play[data-game="rogue"]')
 await pg.waitForTimeout(900)
 await pg.evaluate(() => { const g = window.__rogue; g.start('moke'); g.god(true); g.warp(240); g.give('bi', 6); g.give('zhen', 5); g.give('shan', 4) })
 await pg.waitForTimeout(600)
