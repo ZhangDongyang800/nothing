@@ -33,10 +33,10 @@ site/
 ├─ src/
 │  ├─ main.tsx / App.tsx        # 只挂 Hall；tokens.css 先于 base.css 注入
 │  ├─ styles/
-│  │  ├─ tokens.css             # 92 个设计令牌，唯一事实源
+│  │  ├─ tokens.css             # 91 个设计令牌，唯一事实源
 │  │  ├─ tokens.ts              # 生成物（canvas 读）
 │  │  └─ base.css               # reset、focus、选中色（全部走令牌）
-│  ├─ ui/                       # 通用控件：Button / IconButton / Tag / Kbd / Tabs / Card / StatHud / Meter
+│  ├─ ui/                       # 通用控件：Button / IconButton / Tag / Tabs / Ticket（只收有消费方的）
 │  └─ themes/hall/
 │     ├─ Hall.tsx               # 静态结构：顶栏 + 两个区 + 墨潮弹层
 │     ├─ hall.css               # 全部布局与形态（令牌-only）
@@ -162,3 +162,5 @@ node scripts/clean-qa-shots.mjs --all    # 这一版验收结束，全清
 第三刀是**把设计系统真正接上页面**：页签、音效开关、事实标签、开局按钮、下载票根改走 `src/ui/` 的原语（新增 `.tx-ticket`），墨潮弹层的重开 / 关闭也换成 `.tx-btn` / `.tx-icon-btn`。踩到的坑：`main.tsx` 里 `import App` 必须排在样式之后（顺序固定为 `tokens → base → ui/components → 页面`），否则页面 CSS 压过原语，页签与票根会整段失效。
 
 第四刀收墨潮的游戏壳：`≤600` 的顶栏内距从 4px 收到 8px，`≤420` 把「重开一局」收成 44×44 的 ↻ 图标按钮（带 `aria-label`）——360 / 320 宽下 ✕ 才完整留在视口里（原来 360 宽被裁掉一半）。同时清掉 S2 遗留的死选择器：`@media(max-width:600px)` 里还写着 `.bar-nav .tab`，而类名早已改成 `.tx-tab`，所以窄屏页签一直按桌面尺寸排版。`rogue.css` 里所有 9–11px 的注记换成 `--rg-fs-micro`(11，仅编号) 与 `--rg-fs-xs`(12)，脚注从 9px 提到 12px，选人卡下方也不再贴着「开始游戏」。
+
+同一刀把 `src/ui/` 里四个零调用方的原语删掉（Card / Kbd / StatHud / Meter），`--tx-card-h` 一并删，令牌 92 → 91，CSS 55.7 → 53.6 kB。删前删后像素差逐张比对完全一致——它们从来没有画出过任何像素。原语表现在就 5 个：Button、IconButton、Tag、Tabs、Ticket，全部有消费方。

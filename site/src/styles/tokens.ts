@@ -81,7 +81,6 @@ export const tx = {
   'shell-bar-h': "48px",
   'tap': "44px",
   'hit': "var(--tx-tap)",
-  'card-h': "clamp(184px, 24vh, 232px)",
   'reading': "68ch",
   't-fast': "1ms",
   't-base': "1ms",

@@ -12,8 +12,3 @@ export type TagProps = {
 export function Tag({ children, mono = false, className }: TagProps) {
   return <span className={cx('tx-tag', mono && 'tx-tag--mono', className)}>{children}</span>;
 }
-
-/** 键帽：空格 / ESC / P。 */
-export function Kbd({ children }: { children: ReactNode }) {
-  return <kbd className="tx-kbd">{children}</kbd>;
-}

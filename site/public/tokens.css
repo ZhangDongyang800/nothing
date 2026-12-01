@@ -80,7 +80,6 @@
   --tx-shell-bar-h: 48px;
   --tx-tap: 44px;
   --tx-hit: var(--tx-tap);
-  --tx-card-h: clamp(184px, 24vh, 232px);
   --tx-reading: 68ch;
   --tx-t-fast: 1ms;
   --tx-t-base: 1ms;

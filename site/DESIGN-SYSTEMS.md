@@ -11,7 +11,7 @@
 
 | 机制 | 文件 | 作用 | 什么时候跑 |
 | --- | --- | --- | --- |
-| 令牌唯一事实源 | `src/styles/tokens.css` | 92 个令牌，全站颜色/字号/间距/阴影只在这里定义 | 改设计时 |
+| 令牌唯一事实源 | `src/styles/tokens.css` | 91 个令牌，全站颜色/字号/间距/阴影只在这里定义 | 改设计时 |
 | 生成器 | `scripts/build-tokens.mjs` | 生成 `src/styles/tokens.ts`（canvas 用）与 `public/tokens.css`（独立整页用） | `npm run tokens` |
 | 设计检查 | `scripts/qa-design-lint.mjs` | 查裸值、查令牌是否同步、报当站点基线 | `npm run design:check`（`build` 前置自动执行） |
 
@@ -206,14 +206,10 @@
 | Button | `.tx-btn` | `--primary` `--secondary`（默认）`--ghost` `--danger` | `--s` 28px / `--m` 32px / `--l` 44px、`--block` | 一屏最多 1 个 primary；同组按钮统一尺寸 |
 | IconButton | `.tx-icon-btn` | `--l` | 32 / 44 | 必须有 `aria-label`；图标 16–18px，不许小于 14 |
 | Tag | `.tx-tag` | `--mono` | — | 只做标签，不做按钮；最多 3 枚并排，超出换成 `+n` |
-| Kbd | `.tx-kbd` | — | — | 只在真有快捷键时出现，不许当装饰 |
 | Tabs | `.tx-tabs` / `.tx-tab` | `aria-selected` + `__badge` | 32 / 44 | 必须支持 ←/→ 与 Home/End；`role="tablist"` |
-| Card | `.tx-card` | `--s` `--l` `--flat` | — | 标题最多 2 行，说明最多 3 行；`__media` 固定 4:3 |
-| StatHud | `.tx-hud` | `__item/__label/__value` | — | 数字用等宽 tabular-nums；标签 ≥12px |
-| Meter | `.tx-meter` | `__track/__fill` | 高 8px | 必须同时给出数值文本，不许只有条 |
 | Ticket | `.tx-ticket` | `--yellow` `--blue` | 高 ≥44 | 下载专用的**两行票**：`__label` 平台/格式、`__ver` 版本/体积。它是"这一份东西是什么"，不是"做什么动作"，所以永远 `<a download>`，不与 Button 混用 |
 
-**已消费**（2026-12-01，S2）：Tabs、Tag、Button、IconButton、Ticket 已接在首页两区与墨潮弹层；`rogue/` 与 `/idle/*` 仍用自己的类，按 S5/S6 逐个收。页面只允许覆写**密度与区色**（如 `.bar-nav .tx-tab` 改 padding、`.momo-play` 换投影色），几何与状态必须留在原语里。
+**已消费**（2026-12-01，S2）：Tabs、Tag、Button、IconButton、Ticket 已接在首页两区与墨潮弹层——清单上这 5 个就是全部；`rogue/` 与 `/idle/*` 仍用自己的类，按 S5/S6 逐个收。页面只允许覆写**密度与区色**（如 `.bar-nav .tx-tab` 改 padding、`.momo-play` 换投影色），几何与状态必须留在原语里。
 
 ### 4.2 状态矩阵（每个可交互组件都要有）
 
@@ -356,9 +352,9 @@ node scripts/probe-download.mjs  # 真点下载：download 事件 + 不出站
 | 墨潮窄屏边距 | 已修：`≤600` 顶栏内距 `s-2→s-3`，`≤420` 把「重开一局」收成图标按钮（44×44 + `aria-label`），360/320 宽下 ✕ 完整留在视口（右侧内距 8px），面板 336/296 宽，`doc == vw` 无横向滚动 | 完成（S5） |
 | 顶栏页签窄屏规则 | S2 改类名后 `@media(max-width:600px)` 里的 `.bar-nav .tab` 成了死选择器，窄屏页签一直是桌面尺寸；已改 `.tx-tab` / `.tx-tab__badge`，390 宽三个页签回归 `caption` 档 | 完成（S5） |
 | 选人卡纵向切边 | 390/360 宽下第三张角色卡在「开始游戏」上方被滚动区切断（滚动列表的正常表现，无渐隐遮罩） | 接受：列表可滚，加遮罩会连带淡化滚到底时的卡边 |
-| `src/ui/` 的 Card / Kbd / StatHud / Meter | 首页已用 Tabs / Tag / Button / IconButton / Ticket；这 4 个仍无消费方（墨潮 HUD 是自绘 canvas 与自建 DOM） | S5 决定「接进墨潮」还是「从清单删掉」，不许长期挂着不用 |
+| ~~Card / Kbd / StatHud / Meter~~ | 已删（S5）：首页两张下载卡与墨潮 HUD 都是自建结构，四个原语从落地起零调用方；`--tx-card-h` 随之删掉，令牌 92→91，CSS 55.7→53.6 kB。原语清单现在 5 个、全部有消费方 | 完成（要从 git 历史捡回） |
 | 卡内文案基线 | 换成原语后 `.tx-tag` 行高比旧 `.app-facts span` 少 1px，墨墨卡文区整体上移 1–2px（像素差 2.3%，实测为字形位移，非布局破坏） | 接受：这是归到刻度上的结果 |
-| `--tx-card-h` | 货架撤掉后已无消费方 | 保留，T2 陈列页重做时决定去留 |
+
 
 ---
 
