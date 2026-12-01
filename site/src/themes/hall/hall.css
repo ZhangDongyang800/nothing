@@ -63,77 +63,24 @@ body.is-playing {
   gap: var(--tx-s-2);
 }
 
-.bar-nav .tab {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--tx-s-2);
-  min-height: var(--tx-hit);
+/* 顶栏的页签：几何与状态来自 .tx-tab，这里只做「顶栏里的那种密度」 */
+.bar-nav .tx-tab {
   padding: 0 clamp(var(--tx-s-3), 1.2vw, var(--tx-s-5));
-  border: var(--tx-bw) solid var(--tx-ink);
-  background: var(--tx-sheet);
-  color: var(--tx-ink);
-  font-family: var(--tx-font-mono);
-  font-size: var(--tx-fs-caption);
   letter-spacing: 0.12em;
   box-shadow: var(--tx-sh-2);
-  transition: transform var(--tx-t-fast) var(--tx-ease), box-shadow var(--tx-t-fast) var(--tx-ease),
-    background var(--tx-t-fast) var(--tx-ease), color var(--tx-t-fast) var(--tx-ease);
 }
 
-.bar-nav .tab:hover {
-  transform: translate(1px, 1px);
-  box-shadow: var(--tx-sh-hover);
-}
-
-.bar-nav .tab.is-on {
-  background: var(--tx-ink);
-  color: var(--tx-paper);
-  box-shadow: var(--tx-sh-accent);
-}
-
-.bar-nav .tab b {
-  display: inline-grid;
-  place-items: center;
+.bar-nav .tx-tab__badge {
   min-width: 18px;
   height: 18px;
-  padding: 0 var(--tx-s-1);
-  background: var(--tx-ink);
-  color: var(--tx-paper);
-  font-size: var(--tx-fs-micro);
-  line-height: 1;
 }
 
-.bar-nav .tab.is-on b {
-  background: var(--tx-paper);
-  color: var(--tx-ink);
-}
-
-/* 音效开关：比页签轻一档的副按钮；关掉时虚线框 + 字改成「静音」 */
+/* 音效开关：几何来自 .tx-btn，这里只保留「等宽小字 + 关掉时的虚线态」 */
 .sfx {
   flex: none;
-  display: inline-flex;
-  align-items: center;
   gap: var(--tx-s-2);
-  min-height: var(--tx-hit);
-  padding: 0 var(--tx-s-4);
-  border: var(--tx-bw) solid var(--tx-ink);
-  background: var(--tx-sheet);
-  color: var(--tx-ink);
   font-family: var(--tx-font-mono);
-  font-size: var(--tx-fs-caption);
   letter-spacing: 0.12em;
-  box-shadow: var(--tx-sh-1);
-  transition: transform var(--tx-t-fast) var(--tx-ease), box-shadow var(--tx-t-fast) var(--tx-ease);
-}
-
-.sfx:hover {
-  transform: translate(1px, 1px);
-  box-shadow: var(--tx-sh-hover);
-}
-
-.sfx:active {
-  transform: translate(2px, 2px);
-  box-shadow: var(--tx-sh-none);
 }
 
 .sfx-ico {
@@ -281,14 +228,9 @@ body.is-playing {
   gap: var(--tx-s-2);
 }
 
-.app-facts span {
-  padding: var(--tx-s-1) var(--tx-s-3);
-  border: var(--tx-bw-hair) solid var(--tx-ink);
+/* 卡上的事实标签用票根底色，压住纸纹 —— 形状与字号全部来自 .tx-tag */
+.app-facts .tx-tag {
   background: var(--tx-bg);
-  font-family: var(--tx-font-mono);
-  font-size: var(--tx-fs-micro);
-  letter-spacing: 0.08em;
-  color: var(--tx-ink-2);
 }
 
 .app-actions {
@@ -302,60 +244,7 @@ body.is-playing {
   grid-template-columns: 1fr;
 }
 
-.app-dl {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  gap: var(--tx-s-1);
-  min-height: var(--tx-tap);
-  padding: var(--tx-s-3) var(--tx-s-4);
-  border: var(--tx-bw) solid var(--tx-ink);
-  background: var(--tx-ink);
-  color: var(--tx-paper);
-  box-shadow: var(--tx-sh-accent);
-  transition: transform var(--tx-t-fast) var(--tx-ease), box-shadow var(--tx-t-fast) var(--tx-ease);
-}
-
-.app-dl:hover {
-  transform: translate(2px, 2px);
-  box-shadow: var(--tx-sh-none);
-}
-
-.app-dl span {
-  font-family: var(--tx-font-mono);
-  font-size: var(--tx-fs-micro);
-  letter-spacing: 0.08em;
-  color: var(--tx-paper);
-  opacity: 0.82;
-}
-
-.app-dl b {
-  font-size: clamp(var(--tx-fs-caption), 1.05vw, 15px);
-  line-height: 1.2;
-  white-space: nowrap;
-}
-
-.app-dl-alt,
-.app-dl-blue {
-  background: var(--tx-yellow);
-  color: var(--tx-ink);
-  box-shadow: var(--tx-sh-2);
-}
-
-.app-dl-blue {
-  background: var(--tx-blue);
-}
-
-.app-dl-alt span,
-.app-dl-blue span {
-  color: var(--tx-ink-2);
-}
-
-.app-dl-alt:hover,
-.app-dl-blue:hover {
-  box-shadow: var(--tx-sh-hover);
-}
+/* 下载票：结构在 .tx-ticket，颜色由 --yellow / --blue 修饰符给 */
 
 /* 安装三步：横向三格，编号等宽、标题重黑、说明一行内收 */
 .install {
@@ -447,33 +336,19 @@ body.is-playing {
   font-size: clamp(24px, 2.8vw, 38px);
 }
 
+/* 开局按钮：几何与主的深底来自 .tx-btn--primary，这里给的是「区域色投影 + 两端对齐」 */
 .momo-play {
   margin-top: var(--tx-s-2);
-  display: flex;
-  align-items: center;
   justify-content: space-between;
-  gap: var(--tx-s-3);
-  width: 100%;
-  min-height: var(--tx-tap);
-  padding: var(--tx-s-3) var(--tx-s-5);
-  border: var(--tx-bw) solid var(--tx-ink);
-  background: var(--tx-ink);
-  color: var(--tx-paper);
   font-family: var(--tx-font-heavy);
+  font-weight: var(--tx-fw-heavy);
   font-size: clamp(var(--tx-fs-caption), 1.1vw, 15px);
   letter-spacing: 0.02em;
-  text-align: left;
   box-shadow: 4px 4px 0 var(--tx-green);
-  transition: transform var(--tx-t-fast) var(--tx-ease), box-shadow var(--tx-t-fast) var(--tx-ease);
 }
 
 .momo-card:nth-child(2) .momo-play {
   box-shadow: 4px 4px 0 var(--tx-yellow);
-}
-
-.momo-play:hover {
-  transform: translate(2px, 2px);
-  box-shadow: var(--tx-sh-none);
 }
 
 .momo-play i {
@@ -859,26 +734,16 @@ body.is-playing {
   color: var(--tx-ink-4);
 }
 
+/* 弹层里的两个动作：几何来自 .tx-btn / .tx-icon-btn，这里只改票根底色与投影档位 */
 .m-btn {
   flex: none;
-  display: inline-flex;
-  align-items: center;
   gap: var(--tx-s-2);
-  min-height: var(--tx-hit);
-  padding: 0 var(--tx-s-4);
-  border: var(--tx-bw) solid var(--tx-ink);
   background: var(--tx-bg);
-  color: var(--tx-ink);
-  font-size: var(--tx-fs-caption);
-  font-weight: var(--tx-fw-medium);
-  letter-spacing: 0.04em;
   box-shadow: var(--tx-sh-2);
-  transition: transform var(--tx-t-fast) var(--tx-ease), box-shadow var(--tx-t-fast) var(--tx-ease);
 }
 
 .m-btn:hover {
   transform: translate(2px, 2px);
-  box-shadow: var(--tx-sh-hover);
 }
 
 .m-btn i {
@@ -889,22 +754,10 @@ body.is-playing {
 
 .m-close {
   flex: none;
-  width: var(--tx-hit);
-  height: var(--tx-hit);
-  display: grid;
-  place-items: center;
-  border: var(--tx-bw) solid var(--tx-ink);
   background: var(--tx-bg);
   font-family: var(--tx-font-mono);
   font-size: var(--tx-fs-body);
   line-height: 1;
-  box-shadow: var(--tx-sh-1);
-  transition: transform var(--tx-t-fast) var(--tx-ease), box-shadow var(--tx-t-fast) var(--tx-ease);
-}
-
-.m-close:hover {
-  transform: translate(1px, 1px);
-  box-shadow: var(--tx-sh-hover);
 }
 
 .machine-body {

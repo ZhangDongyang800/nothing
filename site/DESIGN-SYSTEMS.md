@@ -211,6 +211,9 @@
 | Card | `.tx-card` | `--s` `--l` `--flat` | — | 标题最多 2 行，说明最多 3 行；`__media` 固定 4:3 |
 | StatHud | `.tx-hud` | `__item/__label/__value` | — | 数字用等宽 tabular-nums；标签 ≥12px |
 | Meter | `.tx-meter` | `__track/__fill` | 高 8px | 必须同时给出数值文本，不许只有条 |
+| Ticket | `.tx-ticket` | `--yellow` `--blue` | 高 ≥44 | 下载专用的**两行票**：`__label` 平台/格式、`__ver` 版本/体积。它是"这一份东西是什么"，不是"做什么动作"，所以永远 `<a download>`，不与 Button 混用 |
+
+**已消费**（2026-12-01，S2）：Tabs、Tag、Button、IconButton、Ticket 已接在首页两区与墨潮弹层；`rogue/` 与 `/idle/*` 仍用自己的类，按 S5/S6 逐个收。页面只允许覆写**密度与区色**（如 `.bar-nav .tx-tab` 改 padding、`.momo-play` 换投影色），几何与状态必须留在原语里。
 
 ### 4.2 状态矩阵（每个可交互组件都要有）
 
@@ -351,7 +354,8 @@ node scripts/probe-download.mjs  # 真点下载：download 事件 + 不出站
 | 媒体查询写法 | 主站已收敛到 4 档；`/idle/` 与 `rogue.css` 各有 900 / 460 / 420 等自定义断点 | S6 由 lint 拦截 |
 | 说明文字 <12px | `rogue.css` 内仍有 clamp 到 11px 的注记；主站已全部 ≥12px | S5 逐处清 |
 | 墨潮窄屏边距 | 390 宽下选人卡右缘贴着视口，`box-shadow` 被裁 | S5（游戏壳重排） |
-| `src/ui/` 尚未被页面引用 | 8 个原语已就位，主站仍用自己的 `.app-*` / `.momo-*` 类 | S3 起按页替换 |
+| `src/ui/` 的 Card / Kbd / StatHud / Meter | 首页已用 Tabs / Tag / Button / IconButton / Ticket；这 4 个仍无消费方（墨潮 HUD 是自绘 canvas 与自建 DOM） | S5 决定「接进墨潮」还是「从清单删掉」，不许长期挂着不用 |
+| 卡内文案基线 | 换成原语后 `.tx-tag` 行高比旧 `.app-facts span` 少 1px，墨墨卡文区整体上移 1–2px（像素差 2.3%，实测为字形位移，非布局破坏） | 接受：这是归到刻度上的结果 |
 | `--tx-card-h` | 货架撤掉后已无消费方 | 保留，T2 陈列页重做时决定去留 |
 
 ---

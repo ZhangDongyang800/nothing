@@ -29,15 +29,15 @@ export default function Hall() {
         <a className="brand" href="#top" aria-label="作品目录">
           <span className="brand-box">目录</span>
         </a>
-        <nav className="bar-nav" role="tablist" aria-label="页面分区">
-          <a className="tab is-on" role="tab" id="tab-download" data-tab="download" href="#download" aria-controls="download" aria-selected="true">
-            应用 <b>2</b>
+        <nav className="bar-nav tx-tabs" role="tablist" aria-label="页面分区">
+          <a className="tx-tab" role="tab" id="tab-download" data-tab="download" href="#download" aria-controls="download" aria-selected="true">
+            应用 <b className="tx-tab__badge">2</b>
           </a>
-          <a className="tab" role="tab" id="tab-momo" data-tab="momo" href="#momo" aria-controls="momo" aria-selected="false">
-            墨墨 <b>2</b>
+          <a className="tx-tab" role="tab" id="tab-momo" data-tab="momo" href="#momo" aria-controls="momo" aria-selected="false">
+            墨墨 <b className="tx-tab__badge">2</b>
           </a>
         </nav>
-        <button className="sfx" id="sfxBtn" type="button" aria-pressed="true" title="音效已开 · 点关">
+        <button className="tx-btn sfx" id="sfxBtn" type="button" aria-pressed="true" title="音效已开 · 点关">
           <span className="sfx-ico" aria-hidden="true">♪</span>
           <span className="sfx-txt">音效</span>
         </button>
@@ -59,17 +59,17 @@ export default function Hall() {
               </div>
               <p className="app-line">中文长篇写作，稿子存在本地文件夹。</p>
               <div className="app-facts">
-                <span>本地</span>
-                <span>免注册</span>
+                <span className="tx-tag tx-tag--mono">本地</span>
+                <span className="tx-tag tx-tag--mono">免注册</span>
               </div>
               <div className="app-actions">
-                <a className="app-dl" href={DESKTOP_DOWNLOAD} download>
-                  <span>Windows · EXE</span>
-                  <b>v1.4.9 · 81 MB ↓</b>
+                <a className="tx-ticket" href={DESKTOP_DOWNLOAD} download>
+                  <span className="tx-ticket__label">Windows · EXE</span>
+                  <b className="tx-ticket__ver">v1.4.9 · 81 MB ↓</b>
                 </a>
-                <a className="app-dl app-dl-alt" href={ANDROID_DOWNLOAD} download>
-                  <span>Android · APK</span>
-                  <b>v1.2.2 · 21.6 MB ↓</b>
+                <a className="tx-ticket tx-ticket--yellow" href={ANDROID_DOWNLOAD} download>
+                  <span className="tx-ticket__label">Android · APK</span>
+                  <b className="tx-ticket__ver">v1.2.2 · 21.6 MB ↓</b>
                 </a>
               </div>
             </article>
@@ -81,13 +81,13 @@ export default function Hall() {
               </div>
               <p className="app-line">音频录音棚 · 像素工厂 · 文稿工坊（完整 Markdown 编辑器）</p>
               <div className="app-facts">
-                <span>3 个工具</span>
-                <span>双击安装</span>
+                <span className="tx-tag tx-tag--mono">3 个工具</span>
+                <span className="tx-tag tx-tag--mono">双击安装</span>
               </div>
               <div className="app-actions">
-                <a className="app-dl app-dl-blue" href={TOOLBOX_DOWNLOAD} download>
-                  <span>Windows · EXE</span>
-                  <b>v0.1.3 · 243 MB ↓</b>
+                <a className="tx-ticket tx-ticket--blue" href={TOOLBOX_DOWNLOAD} download>
+                  <span className="tx-ticket__label">Windows · EXE</span>
+                  <b className="tx-ticket__ver">v0.1.3 · 243 MB ↓</b>
                 </a>
               </div>
             </article>
@@ -147,11 +147,11 @@ export default function Hall() {
                 </div>
                 <p className="app-line">十二把武器、五个角色、五只 Boss。武器自动出手，你只管走位、选升级，活到下一个 Boss。</p>
                 <div className="app-facts">
-                  <span>一局一命</span>
-                  <span>自动出手</span>
-                  <span>存档在本地</span>
+                  <span className="tx-tag tx-tag--mono">一局一命</span>
+                  <span className="tx-tag tx-tag--mono">自动出手</span>
+                  <span className="tx-tag tx-tag--mono">存档在本地</span>
                 </div>
-                <button className="momo-play" type="button" data-game="rogue">
+                <button className="tx-btn tx-btn--primary tx-btn--l tx-btn--block momo-play" type="button" data-game="rogue">
                   <span>开一局</span>
                   <i aria-hidden="true">▶</i>
                 </button>
@@ -172,11 +172,11 @@ export default function Hall() {
                 </div>
                 <p className="app-line">一个字一个字把稿子写满，投出去换稿费。稿费雇写手，粉丝替你赚阅读量。</p>
                 <div className="app-facts">
-                  <span>点击起家</span>
-                  <span>粉丝滚雪球</span>
-                  <span>离线也涨</span>
+                  <span className="tx-tag tx-tag--mono">点击起家</span>
+                  <span className="tx-tag tx-tag--mono">粉丝滚雪球</span>
+                  <span className="tx-tag tx-tag--mono">离线也涨</span>
                 </div>
-                <a className="momo-play" href="/idle/paper/">
+                <a className="tx-btn tx-btn--primary tx-btn--l tx-btn--block momo-play" href="/idle/paper/">
                   <span>开始玩</span>
                   <i aria-hidden="true">→</i>
                 </a>
@@ -201,11 +201,11 @@ export default function Hall() {
               <span className="m-hint" id="mHint">
                 WASD 走位 · 空格 冲刺 · P 暂停
               </span>
-              <button className="m-btn" type="button" id="mReplay">
+              <button className="tx-btn m-btn" type="button" id="mReplay">
                 <i>↻</i>
                 <span>重开一局</span>
               </button>
-              <button className="m-close" type="button" data-close aria-label="关掉墨潮">
+              <button className="tx-icon-btn m-close" type="button" data-close aria-label="关掉墨潮">
                 ✕
               </button>
             </div>

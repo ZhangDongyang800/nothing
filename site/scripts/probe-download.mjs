@@ -23,7 +23,7 @@ page.on('framenavigated', (f) => {
 
 await page.goto(BASE, { waitUntil: 'networkidle' });
 
-const links = await page.$$eval('.app-dl', (as) =>
+const links = await page.$$eval('.tx-ticket', (as) =>
   as.map((a) => ({ href: a.getAttribute('href'), text: a.textContent.replace(/\s+/g, ' ').trim(), dl: a.hasAttribute('download') })),
 );
 
@@ -32,7 +32,7 @@ const results = [];
 for (let i = 0; i < links.length; i++) {
   await page.goto(BASE, { waitUntil: 'networkidle' });
   const waitDl = page.waitForEvent('download', { timeout: 20000 }).catch(() => null);
-  await page.locator('.app-dl').nth(i).click();
+  await page.locator('.tx-ticket').nth(i).click();
   const dl = await waitDl;
   const info = dl ? { gotDownload: true, suggested: dl.suggestedFilename(), fromUrl: dl.url() } : { gotDownload: false };
   if (dl) {

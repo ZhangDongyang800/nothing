@@ -77,7 +77,7 @@ npm run tokens         # 改完 src/styles/tokens.css 后同步 tokens.ts 与 pu
 npm run design:check   # 裸值检查 + 令牌产物同步（build 前置，失败即停）
 ```
 
-规范见 [`DESIGN-SYSTEMS.md`](./DESIGN-SYSTEMS.md)。一句话版：颜色 / 字号 / 间距 / 阴影只从 `--tx-*` 取，页面与组件不许写裸值；`src/ui/` 的 `.tx-*` 类名就是组件契约，React 与 innerHTML 共用同一批类。
+规范见 [`DESIGN-SYSTEMS.md`](./DESIGN-SYSTEMS.md)。一句话版：颜色 / 字号 / 间距 / 阴影只从 `--tx-*` 取，页面与组件不许写裸值；`src/ui/` 的 `.tx-*` 类名就是组件契约，React 与 innerHTML 共用同一批类。样式注入顺序固定为 `tokens → base → ui/components → 页面`（`main.tsx` 里 App 必须排在样式之后，否则页面会压过原语）。
 
 `base: './'`，构建产物可直接放进任意静态目录。
 

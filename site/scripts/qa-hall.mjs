@@ -95,7 +95,7 @@ const zoneState = (page) => page.evaluate(() => ['download', 'momo'].map((k) => 
       kicker: c.querySelector('.app-kicker')?.textContent.replace(/\s+/g, ' ').trim(),
       line: c.querySelector('.app-line')?.textContent.replace(/\s+/g, ' ').trim(),
     })),
-    downloads: Array.from(document.querySelectorAll('#download .app-dl')).map((a) => ({
+    downloads: Array.from(document.querySelectorAll('#download .tx-ticket')).map((a) => ({
       href: a.getAttribute('href'),
       text: a.textContent.replace(/\s+/g, ' ').trim(),
     })),
