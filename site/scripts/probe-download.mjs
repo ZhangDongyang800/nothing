@@ -2,7 +2,8 @@
 // 之前三个按钮直链 GitHub Release，跨域 <a download> 会被忽略 —— 点击后整页
 // 跳到 github.com 的仓库页，国内还常断流。这里逐个点，验 download 事件与落点。
 //
-//   $env:QA_BASE='https://115.159.51.233/'; node .qa\probe-download.mjs
+//   node scripts\probe-download.mjs            （默认打本地 5274）
+//   线上已无 TxxT，QA_BASE 只在换新出口后再填。
 import { chromium } from 'playwright-core';
 
 const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe';

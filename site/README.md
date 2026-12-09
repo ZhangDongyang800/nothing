@@ -85,7 +85,7 @@ npm run design:check   # 裸值检查 + 令牌产物同步（build 前置，失�
 
 ## 下载与安装
 
-安装包放在本站 `/downloads`，由同一台 nginx 直出（宿主机 `/opt/txxt-sync/downloads`，独立挂载，不参与站点软链切换）。初装走官网，升级由客户端自动更新（读 `latest.yml`）。
+安装包原本挂在同域 `/downloads`（宿主机 `/opt/txxt-sync/downloads`，独立挂载）。**2026-12-09 随 TxxT 下线一并删除**：站内已没有可下载的 exe / apk，`/downloads/` 返回 404，升级通道（客户端读 `latest.yml`）也随之断开。下表是下线前的清单，留作存档。
 
 | 平台 | 文件 | 入口 |
 | --- | --- | --- |
@@ -97,12 +97,11 @@ Android 当前是 debug 签名内测包，正式分发前要换 release keystore
 
 ## 公网部署
 
-线上入口：<https://115.159.51.233/>（IP 证书，HTTP 80 全部 301 到 HTTPS）。
+**2026-12-09 起 TxxT 不再部署在 `115.159.51.233`。** 那台机器上的官网、`/downloads`、`/v1/` 同步服务与 `txx-sync` 容器已全部下线，根路径现在返回 404，只剩同一台 nginx 在服务 `/aiexam/`（云枢备考平台）。旧配置与同步数据留存在服务器 `/root/txxt-removed-20261209/`。
 
-- 静态站 root：容器内 `/usr/share/nginx/html/site/current`，宿主机 `/opt/txxt-sync/site/current`，软链指向 `releases/<时间戳>`。每次发布建新 release，再原子切换软链，不覆盖旧版本。
-- 同步 API 只反代 `/v1/`（`/v1/auth/` 单独限流），根路径不再落到同步服务。
-- 安装包挂 `/opt/txxt-sync/downloads`（compose 里单独挂到容器 `/usr/share/nginx/html/downloads`），nginx `location ^~ /downloads/` 直出。
-- 配置备份在 `/opt/txxt-sync/backups/<时间戳>/`；证书在 `/etc/letsencrypt/live/115.159.51.233/`，由 `txxt-certbot-renew.timer` 续期。
+TxxT 的新出口待定；在那之前 `npm run build` 后用 `npx vite preview`（5274）本地验收即可，**不要再按下面这套往 115.159.51.233 发版**。
+
+> 以下为历史记录（2026-12-01 至 12-09 有效的口径）：线上入口 `https://115.159.51.233/`，静态站 root 走 `/opt/txxt-sync/site/current` 软链到 `releases/<时间戳>`；安装包挂 `/opt/txxt-sync/downloads`；同步 API 只反代 `/v1/`。
 
 ## 安全基线
 
@@ -117,7 +116,7 @@ Android 当前是 debug 签名内测包，正式分发前要换 release keystore
 ```powershell
 npm run build
 npm run preview                      # 5274
-node scripts/qa-hall.mjs             # 或 QA_BASE=https://115.159.51.233/ node scripts/qa-hall.mjs
+node scripts/qa-hall.mjs             # 只跑本地 5274；线上已下线，不再有 QA_BASE 生产验收
 node scripts/qa-design-lint.mjs
 ```
 

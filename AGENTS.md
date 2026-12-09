@@ -33,5 +33,6 @@ node site/scripts/clean-qa-shots.mjs --dry    # 只列不删
 git -c http.proxy=http://127.0.0.1:7897 -c https.proxy=http://127.0.0.1:7897 -c http.version=HTTP/1.1 push origin main
 ```
 
-- 线上发布不是 `git push`：静态站走 `/opt/txxt-sync/site/releases/<时间戳>` + 软链 `current`，
-  `current` 切换是原子操作，旧 release 保留，回滚就是再切一次软链。
+- 线上发布不是 `git push`。**但 2026-12-09 起 TxxT 已从 `115.159.51.233` 下线**：那台机器上的
+  官网 / `/downloads` / `/v1/` 与 `txx-sync` 容器都删了，根路径现在 404，只剩 nginx 服务 `/aiexam/`。
+  别再往那台机器发版；本地验收用 `npm run build` + `npx vite preview`（5274）。新出口定了再补这一节。
